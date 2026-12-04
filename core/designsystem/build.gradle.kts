@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.lhacenmed.sona.core.designsystem"
+    namespace = "ir.music.rinu.amir.core.designsystem"
     compileSdk = 37
 
     defaultConfig {
@@ -26,7 +26,7 @@ dependencies {
     implementation(project(":core:model"))
 
     implementation(platform(libs.androidx.compose.bom))
-    // SonaActivity is a FragmentActivity, which the system's biometric prompt is shown from.
+    // RinuActivity is a FragmentActivity, which the system's biometric prompt is shown from.
     api(libs.androidx.fragment)
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.graphics)
@@ -36,7 +36,7 @@ dependencies {
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.core.ktx)
-    // The base of SonaActivity, which every activity of the app is - so exposed to every module that has one.
+    // The base of RinuActivity, which every activity of the app is - so exposed to every module that has one.
     api(libs.androidx.appcompat)
     implementation(libs.coil.compose)
     implementation(libs.kotlinx.coroutines.android)

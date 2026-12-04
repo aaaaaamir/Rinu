@@ -3,7 +3,7 @@
     <string name="notification_channel_playback">Reproducción</string>
     <string name="notification_channel_playback_description">Lo que se está reproduciendo, con sus controles</string>
     <string name="notification_channel_update_alerts">Notificaciones de actualización</string>
-    <string name="notification_channel_update_alerts_description">Te avisa cuando sale una nueva versión de Sona</string>
+    <string name="notification_channel_update_alerts_description">Te avisa cuando sale una nueva versión de Rinu</string>
     <string name="notification_channel_update_download">Actualización de la app</string>
     <string name="notification_channel_update_download_description">El progreso de la descarga de una actualización</string>
     <string name="notification_channel_library_scan">Escaneo de la biblioteca</string>

@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.lhacenmed.sona.feature.playback"
+    namespace = "ir.music.rinu.amir.feature.playback"
     compileSdk = 37
 
     defaultConfig {
@@ -31,7 +31,7 @@ dependencies {
     implementation(libs.androidx.media3.exoplayer)
     implementation(libs.androidx.media3.session)
     implementation(libs.androidx.media3.common)
-    // The decoders behind the device's own hardware ones - see sonaRenderersFactory.
+    // The decoders behind the device's own hardware ones - see rinuRenderersFactory.
     implementation(libs.nextlib.media3ext)
 
     implementation(libs.androidx.core.ktx)

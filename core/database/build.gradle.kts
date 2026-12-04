@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.lhacenmed.sona.core.database"
+    namespace = "ir.music.rinu.amir.core.database"
     compileSdk = 37
 
     defaultConfig {

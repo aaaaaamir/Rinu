@@ -5,7 +5,7 @@
     <string name="eq_open_system_equalizer">فتح معادل النظام</string>
     <string name="eq_sound_shaping_on">تشكيل الصوت مفعّل</string>
     <string name="eq_sound_shaping_off">تشكيل الصوت متوقف</string>
-    <string name="eq_enable_description">يطبّق هذه الإعدادات على التشغيل في Sona</string>
+    <string name="eq_enable_description">يطبّق هذه الإعدادات على التشغيل في Rinu</string>
     <string name="eq_control_mode">وضع التحكم</string>
     <string name="eq_basic">أساسي</string>
     <string name="eq_advanced">متقدم</string>

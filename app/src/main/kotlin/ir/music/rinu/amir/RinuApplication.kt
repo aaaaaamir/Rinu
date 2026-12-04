@@ -1,0 +1,132 @@
+package ir.music.rinu.amir
+
+import android.app.Application
+import coil3.ImageLoader
+import coil3.PlatformContext
+import coil3.SingletonImageLoader
+import ir.music.rinu.amir.core.common.di.ApplicationScope
+import ir.music.rinu.amir.core.common.notification.RinuNotifications
+import ir.music.rinu.amir.core.data.LibraryRepository
+import ir.music.rinu.amir.core.datastore.DownloadSettings
+import ir.music.rinu.amir.core.datastore.EffectSettings
+import ir.music.rinu.amir.core.datastore.QuickPlaySettings
+import ir.music.rinu.amir.core.datastore.SettingsLoader
+import ir.music.rinu.amir.core.designsystem.component.cover.MediaThumbnailFetcher
+import ir.music.rinu.amir.core.designsystem.effect.RinuEffects
+import ir.music.rinu.amir.core.designsystem.icon.RinuIconPack
+import ir.music.rinu.amir.feature.backup.BackupSettings
+import ir.music.rinu.amir.feature.backup.work.BackupWork
+import ir.music.rinu.amir.feature.download.work.DownloadWork
+import ir.music.rinu.amir.feature.feedback.CrashReports
+import ir.music.rinu.amir.feature.tageditor.lyrics.MissingLyricsFinder
+import ir.music.rinu.amir.feature.update.UpdateMonitor
+import ir.music.rinu.amir.widget.PlaybackWidgets
+import dagger.hilt.android.HiltAndroidApp
+import javax.inject.Inject
+import javax.inject.Provider
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.runBlocking
+
+@HiltAndroidApp
+class RinuApplication : Application(), SingletonImageLoader.Factory {
+
+    @Inject
+    lateinit var settingsLoader: SettingsLoader
+
+    // Providers, for what reads settings as it is built - the repository, and everything built on it: Hilt injects
+    // these fields before onCreate has loaded the settings, so each is built only when asked for, after that.
+    @Inject
+    lateinit var libraryRepository: Provider<LibraryRepository>
+
+    @Inject
+    lateinit var missingLyricsFinder: Provider<MissingLyricsFinder>
+
+    @Inject
+    lateinit var playbackWidgets: Provider<PlaybackWidgets>
+
+    @Inject
+    @ApplicationScope
+    lateinit var applicationScope: CoroutineScope
+
+    @Inject
+    lateinit var effectSettings: EffectSettings
+
+    @Inject
+    lateinit var quickPlaySettings: QuickPlaySettings
+
+    @Inject
+    lateinit var updateMonitor: UpdateMonitor
+
+    @Inject
+    lateinit var backupSettings: BackupSettings
+
+    @Inject
+    lateinit var crashReports: CrashReports
+
+    @Inject
+    lateinit var downloadSettings: DownloadSettings
+
+    /** Coil's own loader, drawing a track's or a video's cover from Android's thumbnail of its file - see [MediaThumbnailFetcher]. */
+    override fun newImageLoader(context: PlatformContext): ImageLoader =
+        ImageLoader.Builder(context)
+            .components { add(MediaThumbnailFetcher.Factory) }
+            .build()
+
+    override fun onCreate() {
+        super.onCreate()
+        // Before anything else can crash, so even a crash as the app starts is there to be reported next time.
+        crashReports.install()
+        // Before any icon is drawn: an icon pack's drawables replace the icons they are named for.
+        RinuIconPack.install(this)
+        // First, and blocking: every setting is in memory before the first activity, the playback
+        // service or a media button is created, so each of them starts with the user's choices
+        // already in place - the way it would start with defaults - instead of correcting itself
+        // once they arrive. The files are small and load concurrently, once per process.
+        runBlocking { settingsLoader.load() }
+        // Before anything can post: every channel, named in the current language, in one system call.
+        RinuNotifications.createChannels(this)
+        followEffectSettings()
+        // Touching the repository here starts its eager database read at the earliest moment the
+        // process has a Context - typically well before the first activity is created, and always
+        // before the first frame. By the time anything asks for the track list, the query has
+        // either finished or is already in flight; nothing waits for it to be started on demand.
+        libraryRepository.get()
+        // Updates are looked for from here on, whichever activity is open, and in the background as the
+        // settings have it: what the last session left is put back first - see UpdateMonitor.
+        updateMonitor.start()
+        // The tracks around the one playing are given the lyrics their files lack, whichever screen is open.
+        missingLyricsFinder.get().start()
+        // A widget on the home screen follows playback from the moment the process starts, whatever started it.
+        playbackWidgets.get().takeIf { it.isPlaced }?.start()
+        // Automatic backups are made exactly as often as the user chose.
+        applicationScope.launch { backupSettings.schedule.collect { BackupWork.follow(this@RinuApplication, it) } }
+        // yt-dlp kept up to date as often as the user chose, and watched channels looked at, whether or not the download screen
+        // is ever opened.
+        applicationScope.launch {
+            downloadSettings.preferences.flow.map { it.ytDlpAutoUpdate }.distinctUntilChanged()
+                .collect { DownloadWork.followYtDlpUpdates(this@RinuApplication, it) }
+        }
+        DownloadWork.followMaintenance(this)
+        // The launcher shortcut is named and drawn for how quick play plays, so it follows that as it changes.
+        // Calls to the system's shortcut service, so off the main thread as well.
+        applicationScope.launch { quickPlaySettings.mode.flow.collect { QuickPlayShortcut.publish(this@RinuApplication, it) } }
+    }
+
+    /**
+     * The one place the stored effect settings reach [RinuEffects], which every screen, animation and
+     * haptic reads: set before the first frame, then kept in step as the user changes them.
+     */
+    private fun followEffectSettings() {
+        RinuEffects.areAnimationsDisabled = effectSettings.disableAnimations.value
+        RinuEffects.isHighRefreshRateForced = effectSettings.forceHighRefreshRate.value
+        RinuEffects.areHapticsEnabled = effectSettings.hapticsEnabled.value
+        RinuEffects.areScreenshotsBlocked = effectSettings.blockScreenshots.value
+        applicationScope.launch { effectSettings.disableAnimations.flow.collect { RinuEffects.areAnimationsDisabled = it } }
+        applicationScope.launch { effectSettings.forceHighRefreshRate.flow.collect { RinuEffects.isHighRefreshRateForced = it } }
+        applicationScope.launch { effectSettings.hapticsEnabled.flow.collect { RinuEffects.areHapticsEnabled = it } }
+        applicationScope.launch { effectSettings.blockScreenshots.flow.collect { RinuEffects.areScreenshotsBlocked = it } }
+    }
+}

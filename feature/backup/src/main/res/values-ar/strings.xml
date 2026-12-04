@@ -23,5 +23,5 @@
     <string name="backup_progress_count">%1$s · %2$s من %3$s</string>
     <string name="backup_progress_transfer">%1$s من %2$s · %3$s/ث</string>
     <string name="backup_progress_percent">%1$s%%</string>
-    <string name="restore_file_access_needed">اسمح لـ Sona بإدارة الملفات، ثم أعد الاستعادة</string>
+    <string name="restore_file_access_needed">اسمح لـ Rinu بإدارة الملفات، ثم أعد الاستعادة</string>
 </resources>

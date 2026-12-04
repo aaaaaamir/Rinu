@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.lhacenmed.sona.feature.feedback"
+    namespace = "ir.music.rinu.amir.feature.feedback"
     compileSdk = 37
 
     defaultConfig {

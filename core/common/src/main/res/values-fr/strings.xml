@@ -3,7 +3,7 @@
     <string name="notification_channel_playback">Lecture</string>
     <string name="notification_channel_playback_description">Ce qui est en cours de lecture, avec ses commandes</string>
     <string name="notification_channel_update_alerts">Notifications de mise à jour</string>
-    <string name="notification_channel_update_alerts_description">Vous prévient quand une nouvelle version de Sona sort</string>
+    <string name="notification_channel_update_alerts_description">Vous prévient quand une nouvelle version de Rinu sort</string>
     <string name="notification_channel_update_download">Mise à jour de l’appli</string>
     <string name="notification_channel_update_download_description">La progression du téléchargement d’une mise à jour</string>
     <string name="notification_channel_library_scan">Analyse de la bibliothèque</string>

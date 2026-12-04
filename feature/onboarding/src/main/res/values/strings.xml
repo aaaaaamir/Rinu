@@ -5,7 +5,7 @@
     <string name="onboarding_skip_setup">Skip setup</string>
     <string name="onboarding_allowed">Allowed</string>
 
-    <string name="onboarding_welcome_title">Welcome to Sona</string>
+    <string name="onboarding_welcome_title">Welcome to Rinu</string>
     <string name="onboarding_welcome_message">Your music and videos, in one place.</string>
     <string name="onboarding_get_started">Get started</string>
     <string name="onboarding_restore_from_backup">Restore from a backup</string>
@@ -13,12 +13,12 @@
     <string name="onboarding_restore_title">Restore a backup</string>
     <string name="onboarding_restore_message">Bring back your music and library.</string>
     <string name="onboarding_restore_drive">Google Drive</string>
-    <string name="onboarding_restore_drive_summary">Backups Sona saved to your Google account.</string>
+    <string name="onboarding_restore_drive_summary">Backups Rinu saved to your Google account.</string>
     <string name="onboarding_restore_connect_drive">Connect Google account</string>
-    <string name="onboarding_restore_drive_trust">Sona only sees its own backups, never your other files.</string>
+    <string name="onboarding_restore_drive_trust">Rinu only sees its own backups, never your other files.</string>
     <string name="onboarding_restore_drive_not_connected">Google didn’t connect. Try again, or choose a file.</string>
     <string name="onboarding_restore_file">A file on this phone</string>
-    <string name="onboarding_restore_file_summary">A .sona file you saved or received.</string>
+    <string name="onboarding_restore_file_summary">A .rinu file you saved or received.</string>
     <string name="onboarding_restore_change">Change</string>
     <string name="onboarding_restore_searching">Looking for backups…</string>
     <string name="onboarding_restore_pick_message">Pick a backup. The newest one is already chosen.</string>
@@ -26,13 +26,13 @@
     <string name="onboarding_restore_backups_in_account">Backups in this account</string>
     <string name="onboarding_restore_newest">Newest</string>
     <string name="onboarding_restore_no_backups">No backups in this account</string>
-    <string name="onboarding_restore_no_backups_message">Sona hasn’t saved a backup to %1$s.</string>
+    <string name="onboarding_restore_no_backups_message">Rinu hasn’t saved a backup to %1$s.</string>
     <string name="onboarding_restore_drive_unreadable">Google Drive couldn’t be read. Check your connection.</string>
     <string name="onboarding_restore_other_account">Use another account</string>
     <string name="onboarding_restore_choose_file">Choose a file</string>
     <string name="onboarding_restore_start_fresh">Start fresh instead</string>
-    <string name="onboarding_restoring_from_drive">From Google Drive. Keep Sona open, it takes a few seconds.</string>
-    <string name="onboarding_restoring_from">From %1$s. Keep Sona open, it takes a few seconds.</string>
+    <string name="onboarding_restoring_from_drive">From Google Drive. Keep Rinu open, it takes a few seconds.</string>
+    <string name="onboarding_restoring_from">From %1$s. Keep Rinu open, it takes a few seconds.</string>
     <string name="onboarding_detail_separator" translatable="false">" · "</string>
     <string name="onboarding_restored_title">Welcome back</string>
     <string name="onboarding_restored_message">Your library is how you left it.</string>
@@ -45,11 +45,11 @@
     <string name="onboarding_restored_back_up_to_drive_summary">So the next phone is one tap away.</string>
     <string name="onboarding_restored_connect">Connect</string>
     <string name="onboarding_restore_opening">Reading the backup…</string>
-    <string name="onboarding_restore_unreadable">This file is not a Sona backup, or it is damaged.</string>
-    <string name="onboarding_restore_unsupported">This backup was made by a newer version of Sona.</string>
+    <string name="onboarding_restore_unreadable">This file is not a Rinu backup, or it is damaged.</string>
+    <string name="onboarding_restore_unsupported">This backup was made by a newer version of Rinu.</string>
     <string name="onboarding_restore_failed">The restore stopped. Try again, it carries on from where it left off.</string>
-    <string name="onboarding_restore_drive_access_lost">Sona can no longer reach your Google Drive. Connect your account again to carry on.</string>
-    <string name="onboarding_restoring_carrying_on">Carrying on from where it left off. Keep Sona open, it takes a few seconds.</string>
+    <string name="onboarding_restore_drive_access_lost">Rinu can no longer reach your Google Drive. Connect your account again to carry on.</string>
+    <string name="onboarding_restoring_carrying_on">Carrying on from where it left off. Keep Rinu open, it takes a few seconds.</string>
     <string name="onboarding_restore_passphrase">Passphrase</string>
     <string name="onboarding_restore_wrong_passphrase">That passphrase does not open this backup.</string>
     <string name="onboarding_restore_what_comes_back">What comes back</string>
@@ -120,7 +120,7 @@
         <item quantity="one">%1$d of %2$d song or video</item>
         <item quantity="other">%1$d of %2$d songs and videos</item>
     </plurals>
-    <string name="onboarding_restored_media_use_now">You can use Sona now</string>
+    <string name="onboarding_restored_media_use_now">You can use Rinu now</string>
     <string name="onboarding_restored_media_progress">Media download</string>
 
     <string name="onboarding_access_title">Allow access</string>
@@ -130,10 +130,10 @@
     <string name="onboarding_access_notifications">Notifications</string>
     <string name="onboarding_access_notifications_summary">Playback and downloads.</string>
     <string name="onboarding_access_installs">Install updates</string>
-    <string name="onboarding_access_installs_summary">So Sona can update itself.</string>
+    <string name="onboarding_access_installs_summary">So Rinu can update itself.</string>
 
     <string name="onboarding_folders_title">Media folders</string>
-    <string name="onboarding_folders_message">Sona looks for songs and videos in these folders.</string>
+    <string name="onboarding_folders_message">Rinu looks for songs and videos in these folders.</string>
     <string name="onboarding_folders_empty">Nothing found yet. Allow access to music and videos to see your folders.</string>
     <string name="onboarding_folders_finding">Looking for your songs and videos…</string>
     <string name="onboarding_folders_no_songs">No songs found yet.</string>
@@ -193,9 +193,9 @@
     <string name="onboarding_accent_color">Accent color</string>
 
     <string name="onboarding_updates_title">Automatic updates</string>
-    <string name="onboarding_updates_message">Sona can keep itself up to date. Here’s how it works.</string>
+    <string name="onboarding_updates_message">Rinu can keep itself up to date. Here’s how it works.</string>
     <string name="onboarding_updates_download">New versions download in the background, on Wi‑Fi.</string>
-    <string name="onboarding_updates_install">They install by themselves once Sona is closed and nothing is downloading.</string>
+    <string name="onboarding_updates_install">They install by themselves once Rinu is closed and nothing is downloading.</string>
     <string name="onboarding_updates_off">You can turn this off any time in Settings.</string>
     <string name="onboarding_updates_channel">Channel</string>
     <string name="onboarding_updates_stable">Stable</string>

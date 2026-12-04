@@ -3,7 +3,7 @@
     <string name="notification_channel_playback">التشغيل</string>
     <string name="notification_channel_playback_description">ما يُشغَّل الآن مع أزرار التحكم</string>
     <string name="notification_channel_update_alerts">إشعارات التحديث</string>
-    <string name="notification_channel_update_alerts_description">يُعلمك بصدور إصدار جديد من Sona</string>
+    <string name="notification_channel_update_alerts_description">يُعلمك بصدور إصدار جديد من Rinu</string>
     <string name="notification_channel_update_download">تحديث التطبيق</string>
     <string name="notification_channel_update_download_description">تقدّم تنزيل التحديث</string>
     <string name="notification_channel_library_scan">فحص المكتبة</string>

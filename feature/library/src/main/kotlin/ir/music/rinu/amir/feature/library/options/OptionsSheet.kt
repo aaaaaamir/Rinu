@@ -1,0 +1,142 @@
+package ir.music.rinu.amir.feature.library.options
+
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import ir.music.rinu.amir.core.common.cover.rankedCoverArtUris
+import ir.music.rinu.amir.core.designsystem.component.CoverArtDefaults
+import ir.music.rinu.amir.core.designsystem.component.FavoriteToggle
+import ir.music.rinu.amir.core.designsystem.component.RinuAlbumCover
+import ir.music.rinu.amir.core.designsystem.component.RinuArtistCover
+import ir.music.rinu.amir.core.designsystem.component.RinuCoverArt
+import ir.music.rinu.amir.core.designsystem.component.RinuFolderCover
+import ir.music.rinu.amir.core.designsystem.component.RinuGenreCover
+import ir.music.rinu.amir.core.designsystem.component.RinuPlaylistCover
+import ir.music.rinu.amir.core.designsystem.component.RinuSelectionCover
+import ir.music.rinu.amir.core.designsystem.component.sheet.RinuBottomSheet
+import ir.music.rinu.amir.core.designsystem.component.sheet.RinuOptionRow
+import ir.music.rinu.amir.core.designsystem.component.sheet.RinuOptionsSheetHeader
+import ir.music.rinu.amir.feature.library.favorite.favoriteItems
+
+/**
+ * The sheet every song, album, artist, genre, folder and playlist opens for its overflow button - Auxio's
+ * menu bottom sheet: the entity's cover over its type, name and a line of detail, with its heart at the end
+ * wherever it can be favorited - see [favoriteItems] - then [target]'s actions in order, each disabled
+ * exactly where [disabledActions] says. The heart flips in place, leaving the sheet open.
+ *
+ * What each action does is [OptionsActions]'s, shared with a collection's own menu. An action that opens
+ * a dialog or a file picker takes the sheet out of sight without dismissing it, so the follow-up still
+ * has somewhere to report to; the sheet is dismissed once that ends. Any other action slides it away.
+ *
+ * [hiddenActions] are left out, offered elsewhere already - a selection's, on its bar. [onCollectionDeleted] hears
+ * [target] deleted - how the screen showing it leaves.
+ *
+ * [onActionDone] hears of an action once it has been done - at once for most, and for one with a follow-up once
+ * that is confirmed - how a selection's sheet ends the selection, as Auxio's does for every one of its actions,
+ * while a follow-up dismissed leaves every row picked.
+ */
+@Composable
+fun OptionsSheet(
+    target: OptionsTarget,
+    onDismissRequest: () -> Unit,
+    modifier: Modifier = Modifier,
+    onActionDone: () -> Unit = {},
+    hiddenActions: Set<OptionsAction> = emptySet(),
+    onCollectionDeleted: () -> Unit = {},
+) {
+    val actions = rememberOptionsActions()
+    val disabledActions = target.disabledActions()
+    val favorites by actions.viewModel.favorites.collectAsStateWithLifecycle()
+    val offersAddToPrivate by actions.viewModel.offersAddToPrivate.collectAsStateWithLifecycle()
+    val watchedVideoIds by actions.viewModel.watchedVideoIds.collectAsStateWithLifecycle()
+    // A collection's are read from its tracks, its sheet open meanwhile: Mark as watched joins it once they are known.
+    val videoIds by produceState(target.videoIds, target) { value = actions.viewModel.videoIdsOf(target) }
+    val favoriteItems = remember(target) { target.favoriteItems() }
+
+    if (!actions.isFollowingUp) {
+        RinuBottomSheet(
+            onDismissRequest = onDismissRequest,
+            modifier = modifier,
+            header = {
+                RinuOptionsSheetHeader(
+                    cover = { OptionsSheetCover(target) },
+                    type = target.typeLabel(),
+                    name = target.name(),
+                    info = target.infoLine(),
+                    onRename = { actions.rename(target) }.takeIf { target.isRenamable },
+                    favorite = favoriteItems?.let { items ->
+                        val isFavorite = favorites.containsAll(items)
+                        FavoriteToggle(isFavorite) {
+                            onActionDone()
+                            actions.viewModel.setFavorite(items, !isFavorite)
+                        }
+                    },
+                )
+            },
+        ) {
+            (target.actions(offersAddToPrivate, videoIds, watchedVideoIds) - hiddenActions).forEach { action ->
+                RinuOptionRow(
+                    label = action.label,
+                    icon = action.icon,
+                    enabled = action !in disabledActions,
+                    onClick = {
+                        actions.perform(target, action)
+                        if (!actions.isFollowingUp) {
+                            onActionDone()
+                            dismiss()
+                        }
+                    },
+                )
+            }
+        }
+    }
+
+    OptionsFollowUps(actions = actions, onFinished = onDismissRequest, onActionDone = onActionDone, onCollectionDeleted = onCollectionDeleted)
+}
+
+@Composable
+private fun OptionsSheetCover(target: OptionsTarget) {
+    val size = CoverArtDefaults.OptionsHeaderSize
+    when (target) {
+        is OptionsTarget.ForTrack -> RinuCoverArt(
+            coverArtUri = target.track.coverArtUri,
+            contentDescription = null,
+            size = size,
+        )
+
+        is OptionsTarget.ForAlbum -> RinuAlbumCover(coverArtUri = target.album.coverArtUri, size = size)
+
+        is OptionsTarget.ForArtist -> RinuArtistCover(
+            coverArtUris = target.artist.coverArtUris,
+            seed = target.artist.id.hashCode(),
+            size = size,
+        )
+
+        is OptionsTarget.ForGenre -> RinuGenreCover(
+            coverArtUris = target.genre.coverArtUris,
+            seed = target.genre.id.hashCode(),
+            size = size,
+        )
+
+        is OptionsTarget.ForPlaylist -> RinuPlaylistCover(
+            coverArtUris = target.playlist.coverArtUris,
+            seed = target.playlist.id.hashCode(),
+            size = size,
+        )
+
+        is OptionsTarget.ForFolder -> RinuFolderCover(
+            coverArtUris = target.folder.coverArtUris,
+            seed = target.folder.path.hashCode(),
+            size = size,
+        )
+
+        is OptionsTarget.ForSelection -> RinuSelectionCover(
+            coverArtUris = remember(target.tracks) { rankedCoverArtUris(target.tracks.map { it.coverArtUri }) },
+            seed = remember(target.tracks) { target.tracks.hashCode() },
+            size = size,
+        )
+    }
+}

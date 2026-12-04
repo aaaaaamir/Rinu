@@ -6,7 +6,7 @@
     <string name="download_search">Search downloads</string>
     <string name="download_settings">Download settings</string>
     <string name="download_empty_title">Save songs and videos</string>
-    <string name="download_empty_message">Paste a link above, or share one to Sona from YouTube or your browser.</string>
+    <string name="download_empty_message">Paste a link above, or share one to Rinu from YouTube or your browser.</string>
     <string name="download_search_empty">Nothing matches “%1$s”</string>
     <string name="download_search_empty_message">Try the title, the channel or the site.</string>
 
@@ -218,7 +218,7 @@
     <string name="download_failure_login_required_message">The site wants an account to show this, for example to confirm your age. It downloads by itself once you\'ve signed in.</string>
     <string name="download_failure_format_gone_row">Quality not offered anymore</string>
     <string name="download_failure_format_gone">That quality isn\'t offered anymore</string>
-    <string name="download_failure_format_gone_message">Try again and Sona will pick the best one available.</string>
+    <string name="download_failure_format_gone_message">Try again and Rinu will pick the best one available.</string>
     <string name="download_failure_no_space">Not enough storage</string>
     <string name="download_failure_no_space_message">Free up some space on your device, then try again.</string>
     <string name="download_failure_no_downloader">Needs the downloader</string>
@@ -441,7 +441,7 @@
     </plurals>
     <string name="downloads_settings_cookies_total">%1$s from %2$s in total</string>
     <string name="downloads_settings_cookies_help">How does it work?</string>
-    <string name="downloads_settings_cookies_usage">Some sites only let you download when you\'re signed in. Sign in to the site in Sona\'s browser, as in any browser, then go back. Downloads from that site then use your sign-in, and any that failed for want of it try again.</string>
+    <string name="downloads_settings_cookies_usage">Some sites only let you download when you\'re signed in. Sign in to the site in Rinu\'s browser, as in any browser, then go back. Downloads from that site then use your sign-in, and any that failed for want of it try again.</string>
     <string name="downloads_settings_ua_header">User-Agent header</string>
     <string name="downloads_settings_ua_header_summary">Send the browser\'s User-Agent with the cookies</string>
     <string name="downloads_settings_export_cookies">Export to file</string>
@@ -610,7 +610,7 @@
     <string name="download_save_to">Save to</string>
     <string name="download_folder_not_on_device">Pick a folder on this phone\'s storage</string>
     <string name="download_folder_access_title">Allow access to all files?</string>
-    <string name="download_folder_access_message">Sona can save in Download by itself. To save in %1$s, Android needs you to let Sona manage all files.</string>
+    <string name="download_folder_access_message">Rinu can save in Download by itself. To save in %1$s, Android needs you to let Rinu manage all files.</string>
     <string name="downloads_settings_audio_folder_title">Audio folder</string>
     <string name="downloads_settings_video_folder_title">Video folder</string>
     <string name="downloads_settings_file_folder_title">File folder</string>

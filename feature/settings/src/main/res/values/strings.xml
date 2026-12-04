@@ -26,14 +26,14 @@
     <string name="behavior_summary">Tabs, history, and privacy</string>
     <string name="listening_stats_summary">Your listening time and your top</string>
     <string name="permissions_title">Permissions</string>
-    <string name="permissions_summary">What Sona is allowed to do</string>
+    <string name="permissions_summary">What Rinu is allowed to do</string>
     <string name="permissions_section">Allowed on this device</string>
     <string name="permission_storage_title">Files and media</string>
     <string name="permission_storage_purpose">Read your music and videos to build the library, and edit, move and delete them</string>
     <string name="permission_notifications_title">Notifications</string>
     <string name="permission_notifications_purpose">Show downloads, backups and updates as they run</string>
     <string name="permission_app_installs_title">Install updates</string>
-    <string name="permission_app_installs_purpose">Install updates of Sona, by itself where Android allows it</string>
+    <string name="permission_app_installs_purpose">Install updates of Rinu, by itself where Android allows it</string>
     <string name="storage_title">Storage</string>
     <string name="storage_summary">Caches the app keeps on disk</string>
     <string name="backup_title">Backup &amp; restore</string>
@@ -41,7 +41,7 @@
     <string name="updates_title">Updates</string>
     <string name="updates_summary">Check for new versions</string>
     <string name="about_title">About</string>
-    <string name="about_summary">Version, licenses, and the people behind Sona</string>
+    <string name="about_summary">Version, licenses, and the people behind Rinu</string>
     <string name="feedback_category_title">Send feedback</string>
     <string name="feedback_category_summary">Report a bug or suggest an idea</string>
 
@@ -50,7 +50,7 @@
     <string name="language_title">App language</string>
     <string name="language_system">System language (%1$s)</string>
     <string name="language_system_untranslated">System language</string>
-    <string name="language_help_translate">Help translate Sona into \"%1$s\"</string>
+    <string name="language_help_translate">Help translate Rinu into \"%1$s\"</string>
     <string name="appearance_theme_section">Theme</string>
     <string name="theme_title">Theme</string>
     <string name="theme_system">System</string>
@@ -158,7 +158,7 @@
     <string name="custom_background_brightness">Brightness</string>
     <string name="custom_background_blur_value">%1$d dp</string>
     <string name="custom_background_scale_value">%1$d%%</string>
-    <string name="custom_background_read_error">Sona could not read this image.</string>
+    <string name="custom_background_read_error">Rinu could not read this image.</string>
 
     <!-- Playback -->
     <string name="playback_controls_section">Controls</string>
@@ -225,7 +225,7 @@
     <string name="counts_videos_in_most_played_title">Count videos in Your top</string>
     <string name="counts_videos_in_most_played_summary">List the videos played most beside the music</string>
     <string name="persisted_playback_notification_title">Persisted playback notification</string>
-    <string name="persisted_playback_notification_summary">Keep the last song in a notification when Sona is closed, ready for headphones and Bluetooth to resume</string>
+    <string name="persisted_playback_notification_summary">Keep the last song in a notification when Rinu is closed, ready for headphones and Bluetooth to resume</string>
     <string name="persistent_queue_title">Restore the queue</string>
     <string name="persistent_queue_summary">Bring the queue back when the app reopens</string>
     <string name="skip_on_error_title">Skip unplayable songs</string>
@@ -323,7 +323,7 @@
     <string name="pull_to_refresh_title">Pull to refresh</string>
     <string name="pull_to_refresh_summary">Pull a library list down past its top to rescan your music</string>
     <string name="tips_title">Tips</string>
-    <string name="tips_summary">Quick tips on features as you use Sona</string>
+    <string name="tips_summary">Quick tips on features as you use Rinu</string>
     <string name="behavior_playing_section">Playing</string>
     <string name="play_from_library_title">When playing from the library</string>
     <string name="play_from_all_tracks">Play from all songs</string>
@@ -423,7 +423,7 @@
     <string name="backup_delete_from_drive">From Google Drive</string>
     <string name="backup_deleted">Backup deleted</string>
     <string name="backup_delete_failed">Could not delete the backup</string>
-    <string name="backup_note">Backups hold your playlists, history and settings, and Google Drive also keeps your music and videos. Uninstalling Sona deletes the backups on this device.</string>
+    <string name="backup_note">Backups hold your playlists, history and settings, and Google Drive also keeps your music and videos. Uninstalling Rinu deletes the backups on this device.</string>
     <string name="restore_section">Restore</string>
     <string name="restore_from_file_title">Restore from a file</string>
     <string name="restore_on_device">On this device</string>
@@ -437,8 +437,8 @@
     <string name="restore_opening">Opening…</string>
     <string name="restore_passphrase_title">Enter passphrase</string>
     <string name="restore_passphrase_wrong">Wrong passphrase</string>
-    <string name="restore_unsupported">Made by a newer version of Sona. Update Sona to restore it.</string>
-    <string name="restore_unreadable">Not a Sona backup, or a damaged one.</string>
+    <string name="restore_unsupported">Made by a newer version of Rinu. Update Rinu to restore it.</string>
+    <string name="restore_unreadable">Not a Rinu backup, or a damaged one.</string>
     <string name="restore_backed_up">Backed up %1$s</string>
     <string name="restore_merge_note">Its playlists, favorites, history and settings are added to this device. Nothing here is removed.</string>
     <string name="restore_files_title">Download from Google Drive</string>
@@ -461,7 +461,7 @@
     <string name="updates_notifications_title">Update notifications</string>
     <string name="updates_notifications_summary">Get notified when a new release is available on the selected channel and is not installed automatically</string>
     <string name="updates_auto_update_title">Update automatically</string>
-    <string name="updates_auto_update_summary">Download new versions in the background and install them once Sona is closed and nothing is downloading</string>
+    <string name="updates_auto_update_summary">Download new versions in the background and install them once Rinu is closed and nothing is downloading</string>
     <string name="updates_mobile_data_title">Update using mobile data</string>
     <string name="updates_mobile_data_summary">Download updates on metered networks too, rather than waiting for Wi-Fi</string>
     <string name="updates_auto_prompt_title">Show updates on launch</string>
@@ -470,7 +470,7 @@
     <string name="updates_channel_stable">Stable</string>
     <string name="updates_channel_artifact">Artifact</string>
     <string name="updates_recent_commits">Recent commits</string>
-    <string name="updates_channel_warning_intro">Sona provides two channels for builds:</string>
+    <string name="updates_channel_warning_intro">Rinu provides two channels for builds:</string>
     <string name="updates_channel_warning_stable_title">Stable builds</string>
     <string name="updates_channel_warning_stable_source">Distributed as GitHub releases.</string>
     <string name="updates_channel_warning_stable_description">These versions are tested and recommended for most users.</string>
@@ -491,14 +491,14 @@
     <string name="load_retry">Tap to try again</string>
 
     <!-- About -->
-    <string name="about_app_name">Sona</string>
+    <string name="about_app_name">Rinu</string>
     <string name="about_build_release">Release</string>
     <string name="about_build_debug">Debug</string>
     <string name="about_link_github">GitHub</string>
     <string name="about_link_releases">Releases</string>
     <string name="about_link_issues">Report an issue</string>
     <string name="about_licenses">Licenses</string>
-    <string name="about_licenses_summary">The libraries Sona is built with, and their licenses</string>
+    <string name="about_licenses_summary">The libraries Rinu is built with, and their licenses</string>
     <string name="about_project">Project</string>
     <string name="about_license_unknown">Unknown license</string>
     <string name="about_lead_developer">Lead developer</string>
@@ -528,7 +528,7 @@
     <string name="video_display_section">Display</string>
     <string name="video_playback_section">Playback</string>
     <string name="video_scan_list_title">Manage your scan list</string>
-    <string name="video_scan_list_summary">Hide or show the folders Sona finds videos in</string>
+    <string name="video_scan_list_summary">Hide or show the folders Rinu finds videos in</string>
     <string name="video_keep_aspect_title">Fixed screen ratio</string>
     <string name="video_keep_aspect_summary">Apply the screen ratio chosen in the player to every video</string>
     <string name="video_show_clock_title">Display battery level and time</string>

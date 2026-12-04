@@ -118,7 +118,7 @@
     <string name="delete_track_title">Eliminar elemento</string>
     <string name="delete_track_message">Su archivo se elimina de este dispositivo. Esta acción no se puede deshacer.</string>
     <string name="delete_tracks_message">Sus archivos se eliminan de este dispositivo. Esta acción no se puede deshacer.</string>
-    <string name="delete_needs_all_files">A continuación, permite que Sona gestione todos los archivos y eliminará sin que Android pregunte cada vez.</string>
+    <string name="delete_needs_all_files">A continuación, permite que Rinu gestione todos los archivos y eliminará sin que Android pregunte cada vez.</string>
     <string name="delete_track_done">Eliminado</string>
     <string name="delete_track_failed">No se pudo eliminar el elemento</string>
     <string name="delete_tracks_failed">No se pudieron eliminar los elementos</string>
@@ -126,7 +126,7 @@
     <string name="private_add_some_title">Añadir %1$s a Carpeta privada</string>
     <string name="private_add_message">Sale de tu biblioteca y pasa a Carpeta privada, que solo tú puedes abrir.</string>
     <string name="private_add_some_message">Salen de tu biblioteca y pasan a Carpeta privada, que solo tú puedes abrir.</string>
-    <string name="private_add_needs_all_files">A continuación, permite que Sona gestione todos los archivos y moverá sin que Android pregunte cada vez.</string>
+    <string name="private_add_needs_all_files">A continuación, permite que Rinu gestione todos los archivos y moverá sin que Android pregunte cada vez.</string>
     <string name="private_add_done">Añadido a Carpeta privada</string>
     <string name="private_add_failed">No se pudo añadir a Carpeta privada</string>
     <plurals name="exclude_folders_title">
@@ -175,7 +175,7 @@
         <item quantity="other">%d elementos no se pueden eliminar</item>
     </plurals>
     <string name="library_permission_title">Se necesita permiso</string>
-    <string name="library_permission_message">Sona necesita acceder a tus archivos para mostrar tu biblioteca.</string>
+    <string name="library_permission_message">Rinu necesita acceder a tus archivos para mostrar tu biblioteca.</string>
     <string name="library_scanning_title">Escaneando tu biblioteca…</string>
     <string name="library_scanning_message">Solo tarda un momento.</string>
     <string name="library_empty_message">Añade música a tu dispositivo para verla aquí.</string>
@@ -344,7 +344,7 @@
     <string name="stats_new_this_month">Se reprodujo por primera vez este mes</string>
     <string name="stats_new_in">Se reprodujo por primera vez en %1$s</string>
     <string name="stats_first_since">Primera vez desde %1$s</string>
-    <string name="stats_old_note">Estas reproducciones son de antes de que Sona guardara fechas, así que solo aparecen en Siempre. El tiempo de escucha y los gráficos empiezan con tu próxima canción.</string>
+    <string name="stats_old_note">Estas reproducciones son de antes de que Rinu guardara fechas, así que solo aparecen en Siempre. El tiempo de escucha y los gráficos empiezan con tu próxima canción.</string>
     <string name="stats_first_title">Aquí aparece lo que escuchas</string>
     <string name="stats_first_summary">Reproduce algo y esta semana empezará a llenarse.</string>
     <string name="stats_shuffle_all">Reproducir en aleatorio</string>

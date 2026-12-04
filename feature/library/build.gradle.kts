@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.lhacenmed.sona.feature.library"
+    namespace = "ir.music.rinu.amir.feature.library"
     compileSdk = 37
 
     defaultConfig {

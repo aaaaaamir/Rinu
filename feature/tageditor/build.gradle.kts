@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.lhacenmed.sona.feature.tageditor"
+    namespace = "ir.music.rinu.amir.feature.tageditor"
     compileSdk = 37
 
     defaultConfig {

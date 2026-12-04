@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-    The cover before the first is drawn - in the widget picker's preview: a pane over the gradient with Sona's mark.
+    The cover before the first is drawn - in the widget picker's preview: a pane over the gradient with Rinu's mark.
     Sized, so a cover view keeps its square place for it.
 -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
@@ -15,6 +15,6 @@
     <item
         android:width="20dp"
         android:height="20dp"
-        android:drawable="@drawable/ic_stat_sona"
+        android:drawable="@drawable/ic_stat_rinu"
         android:gravity="center" />
 </layer-list>

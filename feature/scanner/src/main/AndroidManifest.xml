@@ -7,7 +7,7 @@
     <application>
         <!-- A library rescan - runs in the background, survives the app being closed. -->
         <service
-            android:name="com.lhacenmed.sona.feature.scanner.service.ScanService"
+            android:name="ir.music.rinu.amir.feature.scanner.service.ScanService"
             android:exported="false"
             android:foregroundServiceType="dataSync" />
     </application>

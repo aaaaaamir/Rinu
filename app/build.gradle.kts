@@ -70,13 +70,13 @@ val lastStableVersion: Version = Version.Stable(
 )
 
 /**
- * The version this build is: the one the release pipelines pass as `-Psona.version=1.6.0-beta.2` - worked out
- * from the repository's release tags, see scripts/lib/version.sh - or the last stable release otherwise.
+ * The version this build is: the one passed as `-Prinu.version=1.6.0-beta.2`, worked out from the
+ * repository's release tags - or the last stable release otherwise.
  */
-val currentVersion: Version = providers.gradleProperty("sona.version").orNull
+val currentVersion: Version = providers.gradleProperty("rinu.version").orNull
     ?.let { name ->
         val match = requireNotNull(Regex("""(\d+)\.(\d+)\.(\d+)(?:-(alpha|beta|rc)\.(\d+))?""").matchEntire(name)) {
-            "sona.version must look like 1.6.0 or 1.6.0-beta.2, not $name"
+            "rinu.version must look like 1.6.0 or 1.6.0-beta.2, not $name"
         }
         val (major, minor, patch, stage, build) = match.destructured
         when (stage) {
@@ -96,7 +96,7 @@ val isReleaseBuild = gradle.startParameter.taskNames.any { it.contains("Release"
 val splitApks = project.hasProperty("splits") || isReleaseBuild
 
 android {
-    namespace = "com.lhacenmed.sona"
+    namespace = "ir.music.rinu.amir"
     compileSdk = 37
 
     if (keystorePropertiesFile.exists()) {
@@ -114,7 +114,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.lhacenmed.sona"
+        applicationId = "ir.music.rinu.amir"
         minSdk = 26
         targetSdk = 36
         versionCode = currentVersion.toVersionCode()
@@ -144,7 +144,7 @@ android {
             // the other.
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
-            resValue("string", "app_name", "Sona Debug")
+            resValue("string", "app_name", "Rinu Debug")
             if (keystorePropertiesFile.exists()) signingConfig = signingConfigs.getByName("releaseKey")
         }
         release {
@@ -161,9 +161,9 @@ android {
         resValues = true // required for resValue() in build types (AGP 8+)
     }
 
-    // The languages Sona is in: English, and every one a module has strings.xml translated into - as Weblate commits
-    // them, see docs/TRANSLATING.md. The libraries' own translations into others are left out, so the whole app reads in
-    // one language. The list Android shows - in the language picker and the system's own - is generated from these.
+    // The languages Rinu is in: English, and every one a module has strings.xml translated into. The libraries'
+    // own translations into others are left out, so the whole app reads in one language. The list Android shows -
+    // in the language picker and the system's own - is generated from these.
     androidResources {
         localeFilters += listOf("en") + translatedLocales()
         generateLocaleConfig = true
@@ -207,10 +207,10 @@ androidComponents {
             abi?.let(abiCodes::get)?.let { code ->
                 output.versionCode.set(code + (output.versionCode.get() ?: 0))
             }
-            // Name every artifact "sona-<version>-<abi>.apk" ("…-universal.apk" for the
+            // Name every artifact "rinu-<version>-<abi>.apk" ("…-universal.apk" for the
             // ABI-less output) so a bare "app-release.apk"/"app-debug.apk" can never be produced.
             (output as? VariantOutputImpl)?.outputFileName
-                ?.set("sona-${currentVersion.toVersionName()}-${variant.name}-${abi ?: "universal"}.apk")
+                ?.set("rinu-${currentVersion.toVersionName()}-${variant.name}-${abi ?: "universal"}.apk")
         }
     }
 }

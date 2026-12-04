@@ -23,5 +23,5 @@
     <string name="backup_progress_count">%1$s · %2$s sur %3$s</string>
     <string name="backup_progress_transfer">%1$s sur %2$s · %3$s/s</string>
     <string name="backup_progress_percent">%1$s %%</string>
-    <string name="restore_file_access_needed">Autorisez Sona à gérer les fichiers, puis restaurez à nouveau</string>
+    <string name="restore_file_access_needed">Autorisez Rinu à gérer les fichiers, puis restaurez à nouveau</string>
 </resources>

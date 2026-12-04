@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.lhacenmed.sona.feature.video"
+    namespace = "ir.music.rinu.amir.feature.video"
     compileSdk = 37
 
     defaultConfig {

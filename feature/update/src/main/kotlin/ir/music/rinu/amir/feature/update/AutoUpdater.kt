@@ -1,0 +1,93 @@
+package ir.music.rinu.amir.feature.update
+
+import android.content.Context
+import androidx.core.content.edit
+import androidx.work.WorkInfo
+import androidx.work.WorkManager
+import androidx.work.WorkQuery
+import ir.music.rinu.amir.core.common.lifecycle.isAppInForeground
+import ir.music.rinu.amir.feature.update.github.Release
+import ir.music.rinu.amir.feature.update.notification.UpdateNotifier
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
+
+/**
+ * Updates the app by itself: brings the update's APK in without a word - no sheet, no dialog, no progress in
+ * the shade - and installs it as soon as nothing would be lost by it, whatever else the app is doing.
+ *
+ *  1. [stage]: the APK is downloaded and verified exactly as one the user asks for is - see [ApkDownloader] -
+ *     and kept where the next launch finds it, so no step is ever done twice.
+ *  2. [install]: handed to Android once [canInstall] - Rinu off the screen, and nothing it is downloading,
+ *     uploading or backing up - as installing ends the app. Music playing is no reason to wait: it plays on in
+ *     the new version from the same moment - see `UpdateHandover`. Until then it waits: [UpdateMonitor]
+ *     installs the moment it can, and [UpdateDeliveryWorker] comes back to it while the app is closed.
+ *
+ * Where Android will not install without the user - before Android 12, or when it asks all the same - the
+ * update still waits downloaded, and one notification says so: the only time this is heard from.
+ */
+object AutoUpdater {
+    private const val PREFS = "auto_updater"
+    private const val KEY_LEFT_TO_USER_VERSION = "left_to_user_version"
+    private val UpdatePackage = AutoUpdater::class.java.packageName + "."
+
+    /**
+     * [release]'s APK for the running build, staged: the one already there, or downloaded now. Null when it
+     * could not be - or while a download the user started is under way, which is theirs to finish.
+     */
+    internal suspend fun stage(context: Context, release: Release): StagedApk? {
+        if (UpdateRegistry.isActive) return null
+        ApkDownloader.stagedUpdate(context)?.takeIf { it.versionName == release.versionName }?.let { return it }
+        val apk = release.apkFor(context.installedBuild()) ?: return null
+
+        var staged: StagedApk? = null
+        UpdateRegistry.setAvailable(release)
+        ApkDownloader.download(context, apk).collect { state ->
+            // A failure is kept to itself: there is no one to tell, and the next attempt starts afresh.
+            UpdateRegistry.update(if (state is UpdateState.Error) UpdateState.Idle else state)
+            if (state is UpdateState.Downloaded) staged = state.staged
+        }
+        return staged
+    }
+
+    /**
+     * Installs [staged] if now is the time to - returning false while Rinu is in use, for the caller to come
+     * back to. An update Android wants the user for is announced instead, once, and is done with.
+     */
+    suspend fun install(context: Context, staged: StagedApk): Boolean {
+        if (!UpdateInstaller.canInstallUnattended || isLeftToUser(context, staged.versionName)) {
+            UpdateNotifier.notifyReady(context, staged.versionName)
+            return true
+        }
+        if (!canInstall(context).first()) return false
+        return UpdateInstaller.install(context, staged, isUnattended = true)
+    }
+
+    /** [versionName] is the user's to install from here on - Android asked for them, or refused it. */
+    internal fun leaveToUser(context: Context, versionName: String) {
+        prefs(context).edit { putString(KEY_LEFT_TO_USER_VERSION, versionName) }
+        UpdateNotifier.notifyReady(context, versionName)
+    }
+
+    private fun isLeftToUser(context: Context, versionName: String): Boolean =
+        prefs(context).getString(KEY_LEFT_TO_USER_VERSION, null) == versionName
+
+    /**
+     * Whether ending the app now would lose nothing: none of its screens showing - what is being edited there -
+     * and none of its work running, the update's own aside - the downloads, uploads and backups a sudden end
+     * would leave half-written. Read off WorkManager, where all of them run, so a new one counts without being
+     * named here.
+     */
+    internal fun canInstall(context: Context): Flow<Boolean> {
+        val isWorking = WorkManager.getInstance(context)
+            .getWorkInfosFlow(WorkQuery.fromStates(WorkInfo.State.RUNNING))
+            // Every request is tagged with its worker's class: the update's own are this package's.
+            .map { running -> running.any { work -> work.tags.none { it.startsWith(UpdatePackage) } } }
+        return combine(isAppInForeground(), isWorking) { isForeground, isBusy -> !isForeground && !isBusy }
+            .distinctUntilChanged()
+    }
+
+    private fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+}
