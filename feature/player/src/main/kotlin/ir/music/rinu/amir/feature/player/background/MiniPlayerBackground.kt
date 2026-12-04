@@ -11,6 +11,10 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.blur
@@ -34,10 +38,10 @@ private const val MiniCoverAlpha = 0.88f
 private const val MiniCoverVeilAlpha = 0.28f
 
 /**
- * With no cover to blur, the theme's surface stands in at the same slight transparency the blurred cover keeps -
- * so the default background never sits flat over what is beneath it.
+ * With no cover to blur - or one that never opens - the theme's surface stands in nearly opaque, so only a hint of
+ * what is beneath shows past it rather than the whole list reading through the mini player.
  */
-private const val MiniNoCoverAlpha = 0.91f
+private const val MiniNoCoverAlpha = 0.95f
 
 /**
  * How far the no-cover surface is drawn toward the theme's [androidx.compose.material3.ColorScheme.primaryContainer]
@@ -140,8 +144,8 @@ internal fun MiniPlayerBackground(
  */
 @Composable
 private fun MiniBlurredCover(coverArtUri: String?, surface: Color, modifier: Modifier = Modifier) {
+    val noCover = lerp(surface, MaterialTheme.colorScheme.primaryContainer, MiniNoCoverTint)
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || coverArtUri == null) {
-        val noCover = lerp(surface, MaterialTheme.colorScheme.primaryContainer, MiniNoCoverTint)
         Box(modifier = modifier.background(noCover.copy(alpha = MiniNoCoverAlpha)))
         return
     }
@@ -153,11 +157,19 @@ private fun MiniBlurredCover(coverArtUri: String?, surface: Color, modifier: Mod
         label = "mini-player-blurred-cover",
         modifier = modifier,
     ) { artworkUri ->
+        // A track can carry a cover address with no art behind it - a file with no embedded picture - and the load
+        // then draws nothing. Until the cover is actually on screen, and for good if it never is, the theme stands
+        // in beneath it, so the mini player is never left see-through over the list.
+        var coverLoaded by remember(artworkUri) { mutableStateOf(false) }
         Box(modifier = Modifier.fillMaxSize()) {
+            if (!coverLoaded) {
+                Box(modifier = Modifier.fillMaxSize().background(noCover.copy(alpha = MiniNoCoverAlpha)))
+            }
             AsyncImage(
                 model = artworkUri,
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
+                onSuccess = { coverLoaded = true },
                 modifier = Modifier.fillMaxSize().blur(MiniCoverBlurRadius).alpha(MiniCoverAlpha),
             )
             Box(modifier = Modifier.fillMaxSize().background(surface.copy(alpha = MiniCoverVeilAlpha)))
