@@ -65,7 +65,7 @@ private class RinuRenderersFactory(
                     .setAudioCapabilities(AudioCapabilities.getCapabilities(context))
                     .setEnableFloatOutput(enableFloatOutput)
                     .setEnableAudioOutputPlaybackParameters(enableAudioOutputPlaybackParameters)
-                    .setAudioProcessors(reverbProcessor)
+                    .setAudioProcessors(arrayOf(reverbProcessor))
                     .build()
             } else {
                 super.buildAudioSink(context, enableFloatOutput, enableAudioOutputPlaybackParameters)
