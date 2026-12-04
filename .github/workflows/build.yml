@@ -119,12 +119,13 @@ jobs:
             --stacktrace 2>&1 | tee build.log
 
       # The JVM unit tests for the modules carrying logic - the reverb's DSP among them. Fast, and they
-      # prove the maths without a device.
+      # prove the maths without a device. Debug is the libraries' test build type; the code under test is
+      # the same in release.
       - name: Unit tests (playback)
         shell: bash
         run: |
           set -o pipefail
-          ./gradlew :feature:playback:testReleaseUnitTest \
+          ./gradlew :feature:playback:testDebugUnitTest \
             -Dorg.gradle.jvmargs="-Xmx5g -Dfile.encoding=UTF-8" \
             --stacktrace 2>&1 | tee tests.log
 
