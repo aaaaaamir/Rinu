@@ -118,17 +118,29 @@ jobs:
             -Dorg.gradle.jvmargs="-Xmx5g -Dfile.encoding=UTF-8" \
             --stacktrace 2>&1 | tee build.log
 
-      # The runner's raw logs are not always reachable, so a failure's compiler errors are raised as
-      # annotations - readable straight from the run.
+      # The JVM unit tests for the modules carrying logic - the reverb's DSP among them. Fast, and they
+      # prove the maths without a device.
+      - name: Unit tests (playback)
+        shell: bash
+        run: |
+          set -o pipefail
+          ./gradlew :feature:playback:testReleaseUnitTest \
+            -Dorg.gradle.jvmargs="-Xmx5g -Dfile.encoding=UTF-8" \
+            --stacktrace 2>&1 | tee tests.log
+
+      # The runner's raw logs are not always reachable, so a failure's compiler errors and failed tests
+      # are raised as annotations - readable straight from the run.
       - name: Surface build errors
         if: failure()
         shell: bash
         run: |
-          if [ -f build.log ]; then
-            grep -E "^e: |error:|What went wrong|Execution failed for task" build.log | head -50 | while IFS= read -r line; do
-              echo "::error::${line}"
-            done
-          fi
+          for log in build.log tests.log; do
+            if [ -f "$log" ]; then
+              grep -E "^e: |error:|What went wrong|Execution failed for task|FAILED|> Task .* FAILED" "$log" | head -50 | while IFS= read -r line; do
+                echo "::error::${line}"
+              done
+            fi
+          done
 
       # APKs are already compressed, so the artifact is stored without zipping
       # them again (compression-level 0) - quicker to upload and to download.
