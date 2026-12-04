@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="video_queue">صف پخش</string>
+    <string name="video_more">بیشتر</string>
+    <string name="video_about">دربارهٔ این ویدیو</string>
+    <string name="video_uploaded">بارگذاری‌شده در %1$s</string>
+    <string name="video_about_refresh">بازخوانی از سایت آن</string>
+    <string name="video_about_unread">تاریخ، بازدیدها و پسندهای آن هنوز مشخص نیست. برای خواندنشان از سایت آن، بازخوانی کنید.</string>
+    <string name="video_about_refreshed">جزئیات به‌روز شد</string>
+    <string name="video_about_source">از %1$s · کپی پیوند</string>
+    <string name="video_about_link_copied">پیوند کپی شد</string>
+    <string name="video_about_refresh_failed_because">بازخوانی جزئیات این ویدیو ممکن نشد: %1$s</string>
+    <string name="video_about_refresh_failed">بازخوانی جزئیات این ویدیو ممکن نشد</string>
+    <string name="video_bookmark_add">نشان‌گذاری این لحظه</string>
+    <string name="video_bookmark_remove">حذف نشان</string>
+    <plurals name="video_views">
+        <item quantity="one">%1$s بازدید</item>
+        <item quantity="other">%1$s بازدید</item>
+    </plurals>
+    <plurals name="video_comments">
+        <item quantity="one">%1$s دیدگاه</item>
+        <item quantity="other">%1$s دیدگاه</item>
+    </plurals>
+    <plurals name="video_shares">
+        <item quantity="one">%1$s هم‌رسانی</item>
+        <item quantity="other">%1$s هم‌رسانی</item>
+    </plurals>
+    <plurals name="video_likes">
+        <item quantity="one">%1$s پسند</item>
+        <item quantity="other">%1$s پسند</item>
+    </plurals>
+    <string name="video_speed">سرعت</string>
+    <string name="video_speed_value">%1$s×</string>
+    <string name="video_aspect">نسبت تصویر</string>
+    <string name="video_aspect_crop">برش</string>
+    <string name="video_aspect_stretch">کشش</string>
+    <string name="video_aspect_16_9">16:9</string>
+    <string name="video_aspect_18_9">18:9</string>
+    <string name="video_aspect_4_3">4:3</string>
+    <string name="video_aspect_original">اصلی</string>
+    <string name="video_aspect_fit">اندازهٔ صفحه</string>
+    <string name="video_rotation_auto">چرخش خودکار</string>
+    <string name="video_rotation_portrait">قفل در حالت عمودی</string>
+    <string name="video_rotation_landscape">قفل در حالت افقی</string>
+    <string name="video_lock">قفل کنترل‌ها</string>
+    <string name="video_mute">بی‌صدا</string>
+    <string name="video_unmute">باصدا</string>
+    <string name="video_screenshot">نماگرفت</string>
+    <string name="video_equalizer">اکولایزر</string>
+    <string name="video_edit_info">ویرایش اطلاعات</string>
+    <string name="video_screenshot_saved">نماگرفت در Pictures/Rinu ذخیره شد</string>
+    <string name="video_screenshot_failed">گرفتن نماگرفت ممکن نشد</string>
+    <string name="video_floating_window">پنجرهٔ شناور</string>
+    <string name="video_play_as_audio">پخش به‌صورت صوتی</string>
+    <string name="video_resumed_from">ادامه از</string>
+    <string name="video_start_over">شروع از ابتدا</string>
+    <string name="video_cannot_play">این ویدیو قابل پخش نیست</string>
+    <string name="video_tracks">صدا و زیرنویس</string>
+    <string name="video_tracks_audio">صدا</string>
+    <string name="video_tracks_subtitles">زیرنویس</string>
+    <string name="video_tracks_off">خاموش</string>
+    <string name="video_tracks_add_file">بارگذاری از فایل</string>
+    <string name="video_tracks_sound_delay">تأخیر صدا</string>
+    <string name="video_tracks_sync">تأخیر زیرنویس</string>
+    <string name="video_track_number">قطعهٔ %1$d</string>
+    <string name="video_track_mono">مونو</string>
+    <string name="video_track_stereo">استریو</string>
+    <string name="video_track_forced">اجباری</string>
+    <string name="video_subtitle_failed">خواندن این فایل زیرنویس ممکن نشد</string>
+    <string name="video_subtitle_copy">کپی زیرنویس</string>
+    <string name="video_subtitle_getting">در حال دریافت زیرنویس به %1$s…</string>
+    <string name="video_subtitle_get_failed">دریافت زیرنویس به %1$s ممکن نشد. اتصال‌تان را بررسی کنید و دوباره تلاش کنید.</string>
+    <string name="video_subtitle_copied">زیرنویس کپی شد</string>
+    <string name="video_subtitle_copy_failed">کپی این زیرنویس ممکن نشد</string>
+    <string name="video_subtitle_size">اندازهٔ زیرنویس</string>
+    <string name="video_subtitle_size_small">کوچک</string>
+    <string name="video_subtitle_size_medium">متوسط</string>
+    <string name="video_subtitle_size_large">بزرگ</string>
+    <string name="video_subtitle_sync_earlier_symbol">−</string>
+    <string name="video_subtitle_sync_later_symbol">+</string>
+    <string name="video_hold_to_unlock">برای باز کردن نگه دارید</string>
+    <string name="video_brightness">روشنایی</string>
+    <string name="video_volume">بلندی صدا</string>
+    <string name="video_chapters">فصل‌ها</string>
+    <string name="video_chapter">فصل %1$d · %2$s</string>
+</resources>

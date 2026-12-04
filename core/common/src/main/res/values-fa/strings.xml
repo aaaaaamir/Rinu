@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notification_channel_playback">پخش</string>
+    <string name="notification_channel_playback_description">آنچه در حال پخش است، به‌همراه کنترل‌هایش</string>
+    <string name="notification_channel_update_alerts">اعلان‌های به‌روزرسانی</string>
+    <string name="notification_channel_update_alerts_description">وقتی نسخهٔ جدیدی از Rinu منتشر شود به شما خبر می‌دهد</string>
+    <string name="notification_channel_update_download">به‌روزرسانی برنامه</string>
+    <string name="notification_channel_update_download_description">پیشرفت دانلود یک به‌روزرسانی</string>
+    <string name="notification_channel_library_scan">پویش کتابخانه</string>
+    <string name="notification_channel_library_scan_description">پیشرفت پویش دوبارهٔ کتابخانه</string>
+    <string name="notification_channel_auto_tag">برچسب‌گذاری خودکار</string>
+    <string name="notification_channel_auto_tag_description">پیشرفت یافتن و ذخیرهٔ برچسب‌ها برای چندین آهنگ</string>
+    <string name="notification_channel_backup">پشتیبان‌گیری</string>
+    <string name="notification_channel_backup_description">پیشرفت پشتیبان‌گیری یا بازیابی</string>
+    <string name="notification_channel_downloads">دانلودها</string>
+    <string name="notification_channel_downloads_description">آنچه در حال دانلود است و آنچه ذخیره شده</string>
+    <string name="notification_channel_download_service">سرویس دانلود</string>
+    <string name="notification_channel_download_service_description">تا وقتی دانلودها اجرا می‌شوند نگه داشته می‌شود تا در پس‌زمینه ادامه یابند</string>
+    <string name="notification_progress_percent">%1$d%%</string>
+</resources>

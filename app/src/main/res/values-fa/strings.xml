@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Rinu</string>
+    <string name="quick_play_shortcut_shuffle_short">پخش تصادفی</string>
+    <string name="quick_play_shortcut_shuffle_long">پخش تصادفی همه</string>
+    <string name="quick_play_shortcut_play_short">پخش</string>
+    <string name="quick_play_shortcut_play_long">پخش همه</string>
+    <string name="widget_description">گلچین روزانهٔ آهنگ‌ها برای شنیدن آسان‌تر</string>
+    <string name="widget_nothing_playing">چیزی در حال پخش نیست</string>
+    <string name="widget_mini_player_label">پخش‌کنندهٔ کوچک</string>
+    <string name="widget_preview_subtitle">موسیقی را روشن کن</string>
+    <string name="widget_preview_time">0:00</string>
+    <string name="widget_mini_player_description">آهنگ در حال پخش، به‌همراه پخش و رد کردن، در یک ردیف</string>
+    <string name="app_settings">تنظیمات</string>
+    <string name="track_popup_failed">این فایل قابل پخش نیست</string>
+    <string name="storage_access_title">اجازهٔ دسترسی به فایل‌هایتان</string>
+    <string name="storage_access_message">Rinu کتابخانهٔ شما را از موسیقی‌ها و ویدیوهای این دستگاه می‌سازد و هر وقت بخواهید آن‌ها را ویرایش، جابه‌جا یا حذف می‌کند. اندروید این اجازه را در صفحهٔ تنظیمات خودش می‌دهد.</string>
+</resources>

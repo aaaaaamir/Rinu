@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="playback_action_add_favorite">افزودن به علاقه‌مندی‌ها</string>
+    <string name="playback_action_remove_favorite">حذف از علاقه‌مندی‌ها</string>
+    <string name="playback_action_shuffle_on">پخش تصادفی روشن</string>
+    <string name="playback_action_shuffle_off">پخش تصادفی خاموش</string>
+    <string name="playback_action_repeat_off">حالت تکرار خاموش</string>
+    <string name="playback_action_repeat_one">تکرار آهنگ فعلی</string>
+    <string name="playback_action_repeat_all">تکرار صف پخش</string>
+    <string name="playback_action_repeat_one_stop">توقف پس از آهنگ فعلی</string>
+    <string name="vault_display_title">پوشهٔ خصوصی</string>
+</resources>

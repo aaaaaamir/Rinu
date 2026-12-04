@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="backup_notification_title">در حال پشتیبان‌گیری</string>
+    <string name="restore_notification_title">در حال بازیابی</string>
+    <string name="backup_notification_resume">ادامه</string>
+    <string name="backup_failed_title">پشتیبان‌گیری ناموفق بود</string>
+    <string name="restore_failed_title">بازیابی ناموفق بود</string>
+    <string name="backup_failed_drive_access">Google Drive قطع شده است. آن را دوباره از «پشتیبان‌گیری و بازیابی» وصل کنید.</string>
+    <string name="backup_paused_title">پشتیبان‌گیری متوقف شد</string>
+    <string name="backup_paused_text">برای ادامه از همان‌جا که متوقف شد، ادامه دهید</string>
+    <string name="backup_step_checking_files">بررسی موسیقی‌ها و ویدیوها</string>
+    <string name="backup_step_reading_library">خواندن کتابخانه و تنظیمات</string>
+    <string name="backup_step_checking_last_backup">بررسی آخرین پشتیبان</string>
+    <string name="backup_step_uploading_files">بارگذاری موسیقی‌ها و ویدیوها</string>
+    <string name="backup_step_saving_on_device">ذخیرهٔ پشتیبان روی این دستگاه</string>
+    <string name="backup_step_saving_to_drive">ذخیرهٔ پشتیبان در Google Drive</string>
+    <string name="backup_step_cleaning_drive">پاک‌سازی Google Drive</string>
+    <string name="restore_step_reading_backup">خواندن پشتیبان</string>
+    <string name="restore_step_finding_files">یافتن موسیقی‌ها و ویدیوها</string>
+    <string name="restore_step_restoring_library">بازیابی کتابخانه و تنظیمات</string>
+    <string name="restore_step_downloading_files">دانلود موسیقی‌ها و ویدیوها</string>
+    <string name="restore_step_adding_files">افزودن موسیقی‌ها و ویدیوها به کتابخانه</string>
+    <string name="backup_progress_count">%1$s · %2$s از %3$s</string>
+    <string name="backup_progress_transfer">%1$s از %2$s · %3$s/s</string>
+    <string name="backup_progress_percent">%1$s%%</string>
+    <string name="restore_file_access_needed">به Rinu اجازهٔ مدیریت فایل‌ها را بدهید، سپس دوباره بازیابی کنید</string>
+</resources>
