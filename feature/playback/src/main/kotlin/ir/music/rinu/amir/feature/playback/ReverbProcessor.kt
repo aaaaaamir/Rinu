@@ -2,7 +2,6 @@ package ir.music.rinu.amir.feature.playback
 
 import androidx.annotation.OptIn
 import androidx.media3.common.C
-import androidx.media3.common.audio.AudioFormat
 import androidx.media3.common.audio.AudioProcessor
 import androidx.media3.common.util.UnstableApi
 import ir.music.rinu.amir.core.common.di.ApplicationScope
@@ -37,7 +36,7 @@ class ReverbProcessor @Inject constructor(
     private var applied: Config? = null
 
     private val dsp = ReverbDsp()
-    private var format: AudioFormat = AudioFormat.NOT_SET
+    private var format: AudioProcessor.AudioFormat = AudioProcessor.AudioFormat.NOT_SET
     private var scratch = FloatArray(0)
     private var buffer: ByteBuffer = EMPTY_BUFFER
     private var bufferReady = false
@@ -57,7 +56,7 @@ class ReverbProcessor @Inject constructor(
         }
     }
 
-    override fun configure(inputAudioFormat: AudioFormat): AudioFormat {
+    override fun configure(inputAudioFormat: AudioProcessor.AudioFormat): AudioProcessor.AudioFormat {
         if (inputAudioFormat.encoding != C.ENCODING_PCM_16BIT && inputAudioFormat.encoding != C.ENCODING_PCM_FLOAT) {
             throw AudioProcessor.UnhandledAudioFormatException(inputAudioFormat)
         }
@@ -72,7 +71,7 @@ class ReverbProcessor @Inject constructor(
         return inputAudioFormat
     }
 
-    override fun isActive(): Boolean = format != AudioFormat.NOT_SET
+    override fun isActive(): Boolean = format != AudioProcessor.AudioFormat.NOT_SET
 
     override fun queueInput(inputBuffer: ByteBuffer) {
         val remaining = inputBuffer.remaining()
@@ -135,7 +134,7 @@ class ReverbProcessor @Inject constructor(
     }
 
     override fun reset() {
-        format = AudioFormat.NOT_SET
+        format = AudioProcessor.AudioFormat.NOT_SET
         scratch = FloatArray(0)
         bufferReady = false
         inputEnded = false
