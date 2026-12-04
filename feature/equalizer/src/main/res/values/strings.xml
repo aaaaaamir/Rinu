@@ -50,6 +50,13 @@
     <string name="eq_bass_boost_description">Strengthen low-frequency impact</string>
     <string name="eq_virtualizer">Virtualizer</string>
     <string name="eq_virtualizer_description">Widen the perceived stereo field</string>
+    <string name="eq_reverb">Reverb</string>
+    <string name="eq_reverb_description">Blend a sense of space and depth into the sound</string>
+    <string name="eq_reverb_level">Reverb level</string>
+    <string name="eq_reverb_level_description">How much reverb is blended in</string>
+    <string name="eq_reverb_size">Room size</string>
+    <string name="eq_reverb_low_cut">Keep lows dry</string>
+    <string name="eq_reverb_low_cut_description">Frequencies below this stay out of the reverb</string>
     <string name="eq_decibels">%1$+.1f dB</string>
     <string name="eq_percent">%1$d%%</string>
     <string name="eq_frequency_hertz">%1$d Hz</string>

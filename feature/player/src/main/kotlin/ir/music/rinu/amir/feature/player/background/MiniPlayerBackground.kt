@@ -32,6 +32,12 @@ private const val MiniCoverAlpha = 0.88f
 /** The theme's surface over the cover, for the mini player's own text to read - lighter than the player's veil. */
 private const val MiniCoverVeilAlpha = 0.28f
 
+/**
+ * With no cover to blur, the theme's surface stands in at the same slight transparency the blurred cover keeps -
+ * so the default background never sits flat and colourless over what is beneath it.
+ */
+private const val MiniNoCoverAlpha = 0.91f
+
 private const val MiniCoverCrossfadeMillis = 600
 
 /**
@@ -127,7 +133,7 @@ internal fun MiniPlayerBackground(
 @Composable
 private fun MiniBlurredCover(coverArtUri: String?, surface: Color, modifier: Modifier = Modifier) {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || coverArtUri == null) {
-        Box(modifier = modifier.background(surface))
+        Box(modifier = modifier.background(surface.copy(alpha = MiniNoCoverAlpha)))
         return
     }
     AnimatedContent(

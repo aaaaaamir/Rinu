@@ -447,6 +447,43 @@ private fun AdvancedControls(
                 onValueChangeFinished = viewModel::releaseVirtualizer,
             )
         }
+        EqualizerSection(title = stringResource(R.string.eq_reverb), subtitle = stringResource(R.string.eq_reverb_description)) {
+            ToggleSlider(
+                title = stringResource(R.string.eq_reverb_level),
+                description = stringResource(R.string.eq_reverb_level_description),
+                enabled = sound.reverbEnabled,
+                controlsEnabled = enabled,
+                value = sound.reverbLevel,
+                valueRange = EqualizerSound.REVERB_AMOUNT_RANGE,
+                valueLabel = stringResource(R.string.eq_percent, sound.reverbLevel / 10),
+                onEnabledChange = viewModel::setReverbEnabled,
+                onValueChange = viewModel::moveReverbLevel,
+                onValueChangeFinished = viewModel::releaseReverbLevel,
+            )
+            FoldingColumn(visible = sound.reverbEnabled) {
+                Spacer(Modifier.height(12.dp))
+                LabeledSlider(
+                    title = stringResource(R.string.eq_reverb_size),
+                    value = sound.reverbSize,
+                    valueRange = EqualizerSound.REVERB_AMOUNT_RANGE,
+                    valueLabel = stringResource(R.string.eq_percent, sound.reverbSize / 10),
+                    enabled = enabled,
+                    onValueChange = viewModel::moveReverbSize,
+                    onValueChangeFinished = viewModel::releaseReverbSize,
+                )
+                Spacer(Modifier.height(12.dp))
+                LabeledSlider(
+                    title = stringResource(R.string.eq_reverb_low_cut),
+                    description = stringResource(R.string.eq_reverb_low_cut_description),
+                    value = sound.reverbLowCutHz,
+                    valueRange = EqualizerSound.REVERB_LOW_CUT_RANGE_HZ,
+                    valueLabel = stringResource(R.string.eq_frequency_hertz, sound.reverbLowCutHz),
+                    enabled = enabled,
+                    onValueChange = viewModel::moveReverbLowCut,
+                    onValueChangeFinished = viewModel::releaseReverbLowCut,
+                )
+            }
+        }
         EqualizerSection(title = stringResource(R.string.eq_profiles), subtitle = stringResource(R.string.eq_profiles_description)) {
             Row(
                 modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
@@ -592,6 +629,43 @@ private fun ToggleSlider(
                     )
                     ValuePill(valueLabel)
                 }
+            }
+        }
+    }
+}
+
+/** A slider with its name and current value, but no switch of its own - for a control under one already toggled. */
+@Composable
+private fun LabeledSlider(
+    title: String,
+    value: Int,
+    valueRange: IntRange,
+    valueLabel: String,
+    enabled: Boolean,
+    onValueChange: (Int) -> Unit,
+    onValueChangeFinished: () -> Unit,
+    description: String? = null,
+) {
+    Surface(shape = MaterialTheme.shapes.large, color = MaterialTheme.colorScheme.surfaceContainer) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            Text(text = title, style = MaterialTheme.typography.titleMedium)
+            if (description != null) {
+                Text(text = description, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            Row(
+                modifier = Modifier.padding(top = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Slider(
+                    value = value.toFloat(),
+                    onValueChange = { onValueChange(it.roundToInt()) },
+                    onValueChangeFinished = onValueChangeFinished,
+                    enabled = enabled,
+                    valueRange = valueRange.first.toFloat()..valueRange.last.toFloat(),
+                    modifier = Modifier.weight(1f),
+                )
+                ValuePill(valueLabel)
             }
         }
     }

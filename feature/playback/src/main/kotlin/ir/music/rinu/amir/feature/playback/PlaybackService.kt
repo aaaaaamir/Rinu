@@ -96,6 +96,9 @@ class PlaybackService : MediaSessionService() {
     lateinit var equalizer: RinuEqualizer
 
     @Inject
+    lateinit var reverb: ReverbProcessor
+
+    @Inject
     lateinit var listenHistory: ListenHistory
 
     @Inject
@@ -394,7 +397,7 @@ class PlaybackService : MediaSessionService() {
                 /* bufferForPlaybackAfterRebufferMs = */ 500,
             )
             .build()
-        exoPlayer = ExoPlayer.Builder(this, rinuRenderersFactory(this))
+        exoPlayer = ExoPlayer.Builder(this, rinuRenderersFactory(this, reverbProcessor = reverb))
             .setLoadControl(loadControl)
             // Every file read through [trackFiles], so one changed while it plays reads on unchanged - and a download, as it
             // downloads, through [liveSources].
