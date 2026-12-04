@@ -128,25 +128,43 @@ jobs:
             -Dorg.gradle.jvmargs="-Xmx5g -Dfile.encoding=UTF-8" \
             --stacktrace 2>&1 | tee tests.log
 
-      # The runner's raw logs are not always reachable, so a failure's compiler errors and failed tests
-      # are raised as annotations - readable straight from the run.
+      # The runner's raw logs are not always reachable, so a failure's compiler errors are raised as
+      # annotations - readable straight from the run. At most ten per step are kept, so only the essentials.
       - name: Surface build errors
         if: failure()
         shell: bash
         run: |
-          for log in build.log tests.log; do
-            if [ -f "$log" ]; then
-              { grep -E "^e: |error:|What went wrong|Execution failed for task|FAILED|Cannot locate|not found|Caused by|Unresolved" "$log" || true; } | head -60 | while IFS= read -r line; do
-                echo "::error::${line}"
-              done
-              echo "::error::--- tail of $log ---"
-              tail -n 40 "$log" | while IFS= read -r line; do echo "::error::${line}"; done
-            fi
-          done
-          # Failed JUnit test names and messages, from the XML reports.
-          find . -path "*/test-results/*" -name "*.xml" 2>/dev/null | while IFS= read -r f; do
-            { grep -E "<testcase|<failure" "$f" || true; } | head -40 | while IFS= read -r line; do echo "::error::${line}"; done
-          done
+          if [ -f build.log ]; then
+            { grep -E "^e: |What went wrong|Execution failed for task|Cannot locate" build.log || true; } | head -10 | while IFS= read -r line; do
+              echo "::error::${line}"
+            done
+          fi
+
+      - name: Surface test failures
+        if: failure()
+        shell: bash
+        run: |
+          if [ -f tests.log ]; then
+            { grep -E "FAILED|tests completed|What went wrong|Cannot locate" tests.log || true; } | head -4 | while IFS= read -r line; do
+              echo "::error::${line}"
+            done
+          fi
+          python3 - <<'EOF'
+          import glob, xml.etree.ElementTree as ET
+          n = 0
+          for f in glob.glob('**/test-results/**/*.xml', recursive=True):
+              try:
+                  root = ET.parse(f).getroot()
+              except Exception:
+                  continue
+              for tc in root.iter('testcase'):
+                  for fail in list(tc.iter('failure')) + list(tc.iter('error')):
+                      msg = (fail.get('message') or fail.text or '')[:400].replace('\n', ' ')
+                      print(f"::error::{tc.get('classname')}.{tc.get('name')}: {msg}")
+                      n += 1
+                      if n >= 6:
+                          raise SystemExit
+          EOF
 
       # APKs are already compressed, so the artifact is stored without zipping
       # them again (compression-level 0) - quicker to upload and to download.
