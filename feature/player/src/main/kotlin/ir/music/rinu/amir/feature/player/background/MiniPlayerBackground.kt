@@ -1,30 +1,57 @@
 package ir.music.rinu.amir.feature.player.background
 
+import android.os.Build
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.unit.dp
+import coil3.compose.AsyncImage
 import ir.music.rinu.amir.core.datastore.MiniPlayerBackgroundStyle
 
+/** How far the cover is blurred behind the mini player - a small surface, so a softer blur than the player's. */
+private val MiniCoverBlurRadius = 24.dp
+
+/** The cover keeps a little transparency, so what is beneath the mini player shows past its background. */
+private const val MiniCoverAlpha = 0.88f
+
+/** The theme's surface over the cover, for the mini player's own text to read - lighter than the player's veil. */
+private const val MiniCoverVeilAlpha = 0.28f
+
+private const val MiniCoverCrossfadeMillis = 600
+
 /**
- * What the mini player is drawn over: ArchiveTune's `MiniPlayerBackground`. A cover style with no cover
- * colours to draw from - nothing playing, or a cover that cannot be read - is drawn as the theme's. Every style
- * is drawn in the theme's tones, as the expanded player's are - see [PlayerBackground] - veiled in the mini
- * player's own surface, so the theme's text reads over each.
+ * What the mini player is drawn over: ArchiveTune's `MiniPlayerBackground`, plus Rinu's blurred cover. A cover
+ * style with no cover colours to draw from - nothing playing, or a cover that cannot be read - is drawn as the
+ * theme's. Every style is drawn in the theme's tones, as the expanded player's are - see [PlayerBackground] -
+ * veiled in the mini player's own surface, so the theme's text reads over each.
  */
 @Composable
 internal fun MiniPlayerBackground(
     style: MiniPlayerBackgroundStyle,
+    coverArtUri: String?,
     gradientColors: List<Color>,
     modifier: Modifier = Modifier,
 ) {
     val surface = MaterialTheme.colorScheme.surfaceContainerHigh
+    if (style == MiniPlayerBackgroundStyle.BLUR) {
+        MiniBlurredCover(coverArtUri, surface, modifier)
+        return
+    }
     val first = gradientColors.firstOrNull()
     if (style == MiniPlayerBackgroundStyle.FOLLOW_THEME || first == null) {
         Box(modifier = modifier.background(surface))
@@ -89,6 +116,36 @@ internal fun MiniPlayerBackground(
                 },
             )
 
-        MiniPlayerBackgroundStyle.FOLLOW_THEME -> Unit
+        MiniPlayerBackgroundStyle.FOLLOW_THEME, MiniPlayerBackgroundStyle.BLUR -> Unit
+    }
+}
+
+/**
+ * The playing cover, blurred into the mini player's background and left a little see-through. Blur needs
+ * Android 12; below it - and with no cover to draw - the theme's own surface stands in.
+ */
+@Composable
+private fun MiniBlurredCover(coverArtUri: String?, surface: Color, modifier: Modifier = Modifier) {
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || coverArtUri == null) {
+        Box(modifier = modifier.background(surface))
+        return
+    }
+    AnimatedContent(
+        targetState = coverArtUri,
+        transitionSpec = {
+            fadeIn(tween(MiniCoverCrossfadeMillis)) togetherWith fadeOut(tween(MiniCoverCrossfadeMillis))
+        },
+        label = "mini-player-blurred-cover",
+        modifier = modifier,
+    ) { artworkUri ->
+        Box(modifier = Modifier.fillMaxSize()) {
+            AsyncImage(
+                model = artworkUri,
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize().blur(MiniCoverBlurRadius).alpha(MiniCoverAlpha),
+            )
+            Box(modifier = Modifier.fillMaxSize().background(surface.copy(alpha = MiniCoverVeilAlpha)))
+        }
     }
 }

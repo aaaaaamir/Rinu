@@ -8,6 +8,6 @@ enum class PlayerSliderStyle {
 
     companion object {
         /** What it is until the user chooses otherwise. */
-        val Default = CIRCULAR
+        val Default = STANDARD
     }
 }

@@ -1,6 +1,7 @@
 package ir.music.rinu.amir.feature.player.background
 
 import android.net.Uri
+import android.os.Build
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
@@ -67,10 +68,17 @@ internal fun PlayerBackground(
     customBackground: CustomBackground,
     modifier: Modifier = Modifier,
 ) {
-    val gradientColors = rememberCoverGradientColors(coverArtUri, enabled = style in CoverColoredBackgrounds)
+    // Blur needs Android 12; below it the default blur draws as the blur gradient, which every device can.
+    val drawnStyle =
+        if (style == PlayerBackgroundStyle.BLUR && Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
+            PlayerBackgroundStyle.BLUR_GRADIENT
+        } else {
+            style
+        }
+    val gradientColors = rememberCoverGradientColors(coverArtUri, enabled = drawnStyle in CoverColoredBackgrounds)
     val scrim = MaterialTheme.colorScheme.surface
     Box(modifier = modifier.fillMaxSize()) {
-        when (style) {
+        when (drawnStyle) {
             PlayerBackgroundStyle.FOLLOW_THEME -> Unit
 
             PlayerBackgroundStyle.BLUR ->

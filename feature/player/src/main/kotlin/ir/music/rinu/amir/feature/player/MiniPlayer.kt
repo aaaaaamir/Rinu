@@ -52,9 +52,11 @@ internal fun MiniPlayer(
     modifier: Modifier = Modifier,
 ) {
     val coroutineScope = rememberCoroutineScope()
+    // The blurred cover draws the cover itself, so only the styles drawn in its colours need them extracted.
     val gradientColors = rememberCoverGradientColors(
         coverArtUri = track?.coverArtUri,
-        enabled = appearance.miniPlayerBackground != MiniPlayerBackgroundStyle.FOLLOW_THEME,
+        enabled = appearance.miniPlayerBackground != MiniPlayerBackgroundStyle.FOLLOW_THEME &&
+            appearance.miniPlayerBackground != MiniPlayerBackgroundStyle.BLUR,
     )
     val contentColors = rememberMiniPlayerContentColors()
     val action = when (appearance.miniPlayerButton) {
@@ -98,6 +100,7 @@ internal fun MiniPlayer(
         ) {
             MiniPlayerBackground(
                 style = appearance.miniPlayerBackground,
+                coverArtUri = track?.coverArtUri,
                 gradientColors = gradientColors,
                 modifier = Modifier.fillMaxSize(),
             )
