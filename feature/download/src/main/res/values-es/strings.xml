@@ -6,7 +6,7 @@
     <string name="download_search">Buscar descargas</string>
     <string name="download_settings">Ajustes de descargas</string>
     <string name="download_empty_title">Guarda canciones y videos</string>
-    <string name="download_empty_message">Pega un enlace arriba o comparte uno con Sona desde YouTube o tu navegador.</string>
+    <string name="download_empty_message">Pega un enlace arriba o comparte uno con Rinu desde YouTube o tu navegador.</string>
     <string name="download_search_empty">Nada coincide con “%1$s”</string>
     <string name="download_search_empty_message">Prueba con el título, el canal o el sitio.</string>
     <string name="download_history">Historial</string>
@@ -226,7 +226,7 @@
     <string name="download_failure_login_required_message">El sitio pide una cuenta para mostrarlo, por ejemplo para confirmar tu edad. Se descargará solo cuando inicies sesión.</string>
     <string name="download_failure_format_gone_row">Esa calidad ya no se ofrece</string>
     <string name="download_failure_format_gone">Esa calidad ya no se ofrece</string>
-    <string name="download_failure_format_gone_message">Inténtalo de nuevo y Sona elegirá la mejor disponible.</string>
+    <string name="download_failure_format_gone_message">Inténtalo de nuevo y Rinu elegirá la mejor disponible.</string>
     <string name="download_failure_no_space">No hay espacio suficiente</string>
     <string name="download_failure_no_space_message">Libera espacio en tu dispositivo e inténtalo de nuevo.</string>
     <string name="download_failure_no_downloader">Necesita el descargador</string>
@@ -445,7 +445,7 @@
     </plurals>
     <string name="downloads_settings_cookies_total">%1$s de %2$s en total</string>
     <string name="downloads_settings_cookies_help">¿Cómo funciona?</string>
-    <string name="downloads_settings_cookies_usage">Algunos sitios solo te dejan descargar si has iniciado sesión. Inicia sesión en el sitio desde el navegador de Sona, como en cualquier navegador, y vuelve. Las descargas de ese sitio usarán tu sesión, y las que fallaron por no tenerla se reintentarán.</string>
+    <string name="downloads_settings_cookies_usage">Algunos sitios solo te dejan descargar si has iniciado sesión. Inicia sesión en el sitio desde el navegador de Rinu, como en cualquier navegador, y vuelve. Las descargas de ese sitio usarán tu sesión, y las que fallaron por no tenerla se reintentarán.</string>
     <string name="downloads_settings_ua_header">Cabecera User-Agent</string>
     <string name="downloads_settings_ua_header_summary">Envía el User-Agent del navegador con las cookies</string>
     <string name="downloads_settings_export_cookies">Exportar a un archivo</string>
@@ -614,7 +614,7 @@
     <string name="download_save_to">Guardar en</string>
     <string name="download_folder_not_on_device">Elige una carpeta del almacenamiento de este teléfono</string>
     <string name="download_folder_access_title">¿Permitir el acceso a todos los archivos?</string>
-    <string name="download_folder_access_message">Sona puede guardar en Download por sí sola. Para guardar en %1$s, Android necesita que permitas a Sona gestionar todos los archivos.</string>
+    <string name="download_folder_access_message">Rinu puede guardar en Download por sí sola. Para guardar en %1$s, Android necesita que permitas a Rinu gestionar todos los archivos.</string>
     <string name="downloads_settings_audio_folder_title">Carpeta de audio</string>
     <string name="downloads_settings_video_folder_title">Carpeta de video</string>
     <string name="downloads_settings_file_folder_title">Carpeta de archivos</string>

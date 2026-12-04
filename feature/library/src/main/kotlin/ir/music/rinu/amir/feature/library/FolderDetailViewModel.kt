@@ -1,0 +1,52 @@
+package ir.music.rinu.amir.feature.library
+
+import androidx.lifecycle.viewModelScope
+import ir.music.rinu.amir.core.data.LibraryContent
+import ir.music.rinu.amir.core.data.LibraryRepository
+import ir.music.rinu.amir.core.data.itemsOrEmpty
+import ir.music.rinu.amir.core.data.sort.LibrarySortOrders
+import ir.music.rinu.amir.core.model.Folder
+import ir.music.rinu.amir.core.model.PlaybackParent
+import ir.music.rinu.amir.core.model.Track
+import ir.music.rinu.amir.core.model.sort.SortableList
+import ir.music.rinu.amir.feature.library.sort.SortControl
+import ir.music.rinu.amir.feature.library.sort.control
+import ir.music.rinu.amir.feature.playback.PlaybackController
+import dagger.assisted.Assisted
+import dagger.assisted.AssistedFactory
+import dagger.assisted.AssistedInject
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
+
+@HiltViewModel(assistedFactory = FolderDetailViewModel.Factory::class)
+class FolderDetailViewModel @AssistedInject constructor(
+    @Assisted private val folderPath: String,
+    @Assisted private val isVideo: Boolean,
+    repository: LibraryRepository,
+    sortOrders: LibrarySortOrders,
+    playbackController: PlaybackController,
+    continueWatching: ContinueWatching,
+) : TrackListDetailViewModel(playbackController, repository, continueWatching) {
+
+    @AssistedFactory
+    interface Factory {
+        fun create(folderPath: String, isVideo: Boolean): FolderDetailViewModel
+    }
+
+    override val playbackParent: PlaybackParent = PlaybackParent.Folder(folderPath, isVideo)
+
+    val folderName: String = folderPath.substringAfterLast('/')
+
+    /** The folder this screen shows, as its own menu acts on it - null until the library has it. */
+    val folder: StateFlow<Folder?> = (if (isVideo) repository.videoFolders else repository.folders)
+        .map { content -> content.itemsOrEmpty.firstOrNull { it.path == folderPath } }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    override val tracks: StateFlow<LibraryContent<Track>> = repository.folderTracks(folderPath, isVideo)
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), LibraryContent.Loading)
+
+    override val sort: SortControl = sortOrders.control(SortableList.FOLDER_TRACKS, folderPath)
+}

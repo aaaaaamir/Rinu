@@ -6,7 +6,7 @@
     <string name="download_search">Rechercher dans les téléchargements</string>
     <string name="download_settings">Paramètres de téléchargement</string>
     <string name="download_empty_title">Enregistrez des chansons et des vidéos</string>
-    <string name="download_empty_message">Collez un lien ci-dessus, ou partagez-en un avec Sona depuis YouTube ou votre navigateur.</string>
+    <string name="download_empty_message">Collez un lien ci-dessus, ou partagez-en un avec Rinu depuis YouTube ou votre navigateur.</string>
     <string name="download_search_empty">Aucun résultat pour « %1$s »</string>
     <string name="download_search_empty_message">Essayez le titre, la chaîne ou le site.</string>
     <string name="download_history">Historique</string>
@@ -226,7 +226,7 @@
     <string name="download_failure_login_required_message">Le site demande un compte pour l’afficher, par exemple pour confirmer votre âge. Le téléchargement se lance tout seul une fois que vous êtes connecté.</string>
     <string name="download_failure_format_gone_row">Qualité plus proposée</string>
     <string name="download_failure_format_gone">Cette qualité n’est plus proposée</string>
-    <string name="download_failure_format_gone_message">Réessayez et Sona choisira la meilleure disponible.</string>
+    <string name="download_failure_format_gone_message">Réessayez et Rinu choisira la meilleure disponible.</string>
     <string name="download_failure_no_space">Espace insuffisant</string>
     <string name="download_failure_no_space_message">Libérez de l’espace sur votre appareil, puis réessayez.</string>
     <string name="download_failure_no_downloader">Nécessite le téléchargeur</string>
@@ -445,7 +445,7 @@
     </plurals>
     <string name="downloads_settings_cookies_total">%1$s de %2$s au total</string>
     <string name="downloads_settings_cookies_help">Comment ça marche ?</string>
-    <string name="downloads_settings_cookies_usage">Certains sites ne permettent de télécharger qu’une fois connecté. Connectez-vous au site dans le navigateur de Sona, comme dans tout navigateur, puis revenez. Les téléchargements de ce site utilisent alors votre connexion, et ceux qui avaient échoué faute de connexion sont relancés.</string>
+    <string name="downloads_settings_cookies_usage">Certains sites ne permettent de télécharger qu’une fois connecté. Connectez-vous au site dans le navigateur de Rinu, comme dans tout navigateur, puis revenez. Les téléchargements de ce site utilisent alors votre connexion, et ceux qui avaient échoué faute de connexion sont relancés.</string>
     <string name="downloads_settings_ua_header">En-tête User-Agent</string>
     <string name="downloads_settings_ua_header_summary">Envoie le User-Agent du navigateur avec les cookies</string>
     <string name="downloads_settings_export_cookies">Exporter vers un fichier</string>
@@ -614,7 +614,7 @@
     <string name="download_save_to">Enregistrer dans</string>
     <string name="download_folder_not_on_device">Choisissez un dossier du stockage de ce téléphone</string>
     <string name="download_folder_access_title">Autoriser l’accès à tous les fichiers ?</string>
-    <string name="download_folder_access_message">Sona peut enregistrer seule dans Download. Pour enregistrer dans %1$s, Android demande que vous autorisiez Sona à gérer tous les fichiers.</string>
+    <string name="download_folder_access_message">Rinu peut enregistrer seule dans Download. Pour enregistrer dans %1$s, Android demande que vous autorisiez Rinu à gérer tous les fichiers.</string>
     <string name="downloads_settings_audio_folder_title">Dossier audio</string>
     <string name="downloads_settings_video_folder_title">Dossier vidéo</string>
     <string name="downloads_settings_file_folder_title">Dossier de fichiers</string>

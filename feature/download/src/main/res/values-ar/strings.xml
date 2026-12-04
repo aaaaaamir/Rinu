@@ -7,7 +7,7 @@
     <string name="download_search">البحث في التنزيلات</string>
     <string name="download_settings">إعدادات التنزيل</string>
     <string name="download_empty_title">احفظ الأغاني والفيديوهات</string>
-    <string name="download_empty_message">الصق رابطًا في الأعلى، أو شاركه مع Sona من YouTube أو متصفحك.</string>
+    <string name="download_empty_message">الصق رابطًا في الأعلى، أو شاركه مع Rinu من YouTube أو متصفحك.</string>
     <string name="download_search_empty">لا شيء يطابق «%1$s»</string>
     <string name="download_search_empty_message">جرّب العنوان أو القناة أو الموقع.</string>
     <string name="download_history">السجل</string>
@@ -269,7 +269,7 @@
     <string name="download_failure_login_required_message">يطلب الموقع حسابًا لعرض هذا، مثلًا لتأكيد عمرك. سيُنزَّل تلقائيًا بعد تسجيل دخولك.</string>
     <string name="download_failure_format_gone_row">الجودة لم تعد متاحة</string>
     <string name="download_failure_format_gone">تلك الجودة لم تعد متاحة</string>
-    <string name="download_failure_format_gone_message">حاول مرة أخرى وسيختار Sona أفضل جودة متاحة.</string>
+    <string name="download_failure_format_gone_message">حاول مرة أخرى وسيختار Rinu أفضل جودة متاحة.</string>
     <string name="download_failure_no_space">لا توجد مساحة كافية</string>
     <string name="download_failure_no_space_message">أخلِ بعض المساحة على جهازك، ثم حاول مرة أخرى.</string>
     <string name="download_failure_no_downloader">تحتاج إلى أداة التنزيل</string>
@@ -514,7 +514,7 @@
     </plurals>
     <string name="downloads_settings_cookies_total">%1$s من %2$s إجمالًا</string>
     <string name="downloads_settings_cookies_help">كيف يعمل؟</string>
-    <string name="downloads_settings_cookies_usage">بعض المواقع لا تسمح بالتنزيل إلا بعد تسجيل الدخول. سجّل الدخول إلى الموقع في متصفح Sona كأي متصفح، ثم ارجع. ستستخدم التنزيلات من ذلك الموقع تسجيل دخولك، وتُعاد محاولة ما فشل منها بسببه.</string>
+    <string name="downloads_settings_cookies_usage">بعض المواقع لا تسمح بالتنزيل إلا بعد تسجيل الدخول. سجّل الدخول إلى الموقع في متصفح Rinu كأي متصفح، ثم ارجع. ستستخدم التنزيلات من ذلك الموقع تسجيل دخولك، وتُعاد محاولة ما فشل منها بسببه.</string>
     <string name="downloads_settings_ua_header">ترويسة User-Agent</string>
     <string name="downloads_settings_ua_header_summary">إرسال User-Agent الخاص بالمتصفح مع ملفات تعريف الارتباط</string>
     <string name="downloads_settings_export_cookies">التصدير إلى ملف</string>
@@ -695,7 +695,7 @@
     <string name="download_save_to">الحفظ في</string>
     <string name="download_folder_not_on_device">اختر مجلدًا في ذاكرة هذا الهاتف</string>
     <string name="download_folder_access_title">السماح بالوصول إلى كل الملفات؟</string>
-    <string name="download_folder_access_message">يمكن لـ Sona الحفظ في Download بنفسه. للحفظ في %1$s، يتطلب Android أن تسمح لـ Sona بإدارة كل الملفات.</string>
+    <string name="download_folder_access_message">يمكن لـ Rinu الحفظ في Download بنفسه. للحفظ في %1$s، يتطلب Android أن تسمح لـ Rinu بإدارة كل الملفات.</string>
     <string name="downloads_settings_audio_folder_title">مجلد الصوت</string>
     <string name="downloads_settings_video_folder_title">مجلد الفيديو</string>
     <string name="downloads_settings_file_folder_title">مجلد الملفات</string>

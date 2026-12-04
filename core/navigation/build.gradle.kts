@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.lhacenmed.sona.core.navigation"
+    namespace = "ir.music.rinu.amir.core.navigation"
     compileSdk = 37
 
     defaultConfig {
@@ -27,7 +27,7 @@ dependencies {
     // The connection the host shows its banner for.
     implementation(project(":core:common"))
     implementation(project(":core:designsystem"))
-    // The fast scroll touch area the host hands to SonaTheme is a model type.
+    // The fast scroll touch area the host hands to RinuTheme is a model type.
     implementation(project(":core:model"))
 
     implementation(libs.androidx.core.ktx)

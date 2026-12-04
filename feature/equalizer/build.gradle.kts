@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.lhacenmed.sona.feature.equalizer"
+    namespace = "ir.music.rinu.amir.feature.equalizer"
     compileSdk = 37
 
     defaultConfig {

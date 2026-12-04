@@ -116,7 +116,7 @@
     <string name="delete_track_title">Delete item</string>
     <string name="delete_track_message">Its file is deleted from this device. This cannot be undone.</string>
     <string name="delete_tracks_message">Their files are deleted from this device. This cannot be undone.</string>
-    <string name="delete_needs_all_files">Next, allow Sona to manage all files, and it deletes without Android asking each time.</string>
+    <string name="delete_needs_all_files">Next, allow Rinu to manage all files, and it deletes without Android asking each time.</string>
     <string name="delete_track_done">Deleted</string>
     <string name="delete_track_failed">Could not delete item</string>
     <string name="delete_tracks_failed">Could not delete items</string>
@@ -124,7 +124,7 @@
     <string name="private_add_some_title">Add %1$s to Private Folder</string>
     <string name="private_add_message">It leaves your library for the Private Folder, which only you can open.</string>
     <string name="private_add_some_message">They leave your library for the Private Folder, which only you can open.</string>
-    <string name="private_add_needs_all_files">Next, allow Sona to manage all files, and it moves without Android asking each time.</string>
+    <string name="private_add_needs_all_files">Next, allow Rinu to manage all files, and it moves without Android asking each time.</string>
     <string name="private_add_done">Added to Private Folder</string>
     <string name="private_add_failed">Could not add to Private Folder</string>
     <plurals name="exclude_folders_title">
@@ -165,7 +165,7 @@
     </plurals>
     <!-- The library's lists and detail screens - see LibraryComponents -->
     <string name="library_permission_title">Permission needed</string>
-    <string name="library_permission_message">Sona needs access to your files to show your library.</string>
+    <string name="library_permission_message">Rinu needs access to your files to show your library.</string>
     <string name="library_scanning_title">Scanning your library…</string>
     <string name="library_scanning_message">This only takes a moment.</string>
     <string name="library_empty_message">Add some music to your device to see it here.</string>
@@ -339,7 +339,7 @@
     <string name="stats_new_this_month">First played this month</string>
     <string name="stats_new_in">First played in %1$s</string>
     <string name="stats_first_since">First time since %1$s</string>
-    <string name="stats_old_note">These plays are from before Sona kept dates, so they show only in All time. Listening time and charts start with your next song.</string>
+    <string name="stats_old_note">These plays are from before Rinu kept dates, so they show only in All time. Listening time and charts start with your next song.</string>
     <string name="stats_first_title">Your listening shows up here</string>
     <string name="stats_first_summary">Play something, and this week starts to fill in.</string>
     <string name="stats_shuffle_all">Shuffle all</string>

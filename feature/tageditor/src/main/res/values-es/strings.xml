@@ -22,7 +22,7 @@
     <string name="tag_editor_path">Ubicación</string>
     <string name="tag_editor_name">Nombre</string>
     <string name="tag_editor_name_empty">Introduce un nombre</string>
-    <string name="tag_editor_name_unsupported">Sona no puede crear un archivo .%1$s</string>
+    <string name="tag_editor_name_unsupported">Rinu no puede crear un archivo .%1$s</string>
     <string name="tag_editor_name_converts">Se convierte en %1$s al cambiarle el nombre</string>
     <string name="tag_editor_rename_title">Cambiar nombre del archivo</string>
     <string name="tag_editor_convert_title">Convertir en</string>

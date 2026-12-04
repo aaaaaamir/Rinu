@@ -8,7 +8,7 @@
 
     <application>
         <service
-            android:name="com.lhacenmed.sona.feature.playback.PlaybackService"
+            android:name="ir.music.rinu.amir.feature.playback.PlaybackService"
             android:exported="true"
             android:foregroundServiceType="mediaPlayback">
             <intent-filter>
@@ -17,7 +17,7 @@
         </service>
 
         <receiver
-            android:name="com.lhacenmed.sona.feature.playback.PlaybackButtonReceiver"
+            android:name="ir.music.rinu.amir.feature.playback.PlaybackButtonReceiver"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MEDIA_BUTTON" />
@@ -26,7 +26,7 @@
 
         <!-- Plays on the music an update cut off - see PlaybackHandover. -->
         <receiver
-            android:name="com.lhacenmed.sona.feature.playback.PlayOnAfterUpdateReceiver"
+            android:name="ir.music.rinu.amir.feature.playback.PlayOnAfterUpdateReceiver"
             android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />

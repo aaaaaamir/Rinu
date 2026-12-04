@@ -1,5 +1,5 @@
 <resources>
-    <!-- The brand's gradient is the design system's - see sona_mark.xml. -->
+    <!-- The brand's gradient is the design system's - see rinu_mark.xml. -->
 
     <!-- The widgets as the widget picker previews them: white over the brand's gradient. -->
     <color name="widget_preview_content">#FFFFFFFF</color>

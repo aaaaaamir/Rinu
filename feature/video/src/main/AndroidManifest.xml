@@ -10,7 +10,7 @@
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|density|layoutDirection"
             android:exported="false"
             android:supportsPictureInPicture="true"
-            android:theme="@style/Theme.Sona.Video" />
+            android:theme="@style/Theme.Rinu.Video" />
 
         <!-- Play and pause, from the player's floating window. -->
         <receiver

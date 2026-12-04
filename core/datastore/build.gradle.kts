@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.lhacenmed.sona.core.datastore"
+    namespace = "ir.music.rinu.amir.core.datastore"
     compileSdk = 37
 
     defaultConfig {

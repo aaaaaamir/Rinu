@@ -9,7 +9,7 @@
     <application>
         <!-- An auto-tag run - looks tracks up and saves them in the background, survives the app being closed. -->
         <service
-            android:name="com.lhacenmed.sona.feature.tageditor.autotag.AutoTagService"
+            android:name="ir.music.rinu.amir.feature.tageditor.autotag.AutoTagService"
             android:exported="false"
             android:foregroundServiceType="dataSync" />
     </application>

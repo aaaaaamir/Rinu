@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Sona</string>
+    <string name="app_name">Rinu</string>
     <string name="quick_play_shortcut_shuffle_short">Shuffle</string>
     <string name="quick_play_shortcut_shuffle_long">Shuffle all</string>
     <string name="quick_play_shortcut_play_short">Play</string>
@@ -15,5 +15,5 @@
     <string name="app_settings">Settings</string>
     <string name="track_popup_failed">Can\'t play this file</string>
     <string name="storage_access_title">Allow access to your files</string>
-    <string name="storage_access_message">Sona builds your library from the music and videos on this device, and edits, moves and deletes them when you ask it to. Android grants this on its own settings page.</string>
+    <string name="storage_access_message">Rinu builds your library from the music and videos on this device, and edits, moves and deletes them when you ask it to. Android grants this on its own settings page.</string>
 </resources>

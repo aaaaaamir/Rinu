@@ -1,5 +1,5 @@
 <!--
-    The Android 12+ launch screen icon, animated the way Auxio's is - on Sona's cookie, in the theme's colours.
+    The Android 12+ launch screen icon, animated the way Auxio's is - on Rinu's cookie, in the theme's colours.
 
     The note is drawn under a border in the cookie's own colour, drawn along its outline and kept inside it. The border
     starts wide enough to hide the whole note and thins to nothing, so the note fills out evenly from within until it
@@ -7,8 +7,8 @@
     easing - ending 120 degrees back: where the app's first frame takes the mark over, to fly it into the library's bar,
     turning upright - see LaunchEntrance.
 
-    The mark sits 202 of the icon's 432 units across: its cookie and note drawn in a 288-unit box, as SonaMark draws
-    them, from the design system's own paths - see sona_mark.xml - so the two are one mark.
+    The mark sits 202 of the icon's 432 units across: its cookie and note drawn in a 288-unit box, as RinuMark draws
+    them, from the design system's own paths - see rinu_mark.xml - so the two are one mark.
 -->
 <animated-vector xmlns:tools="http://schemas.android.com/tools"
     xmlns:android="http://schemas.android.com/apk/res/android"
@@ -37,7 +37,7 @@
                         android:scaleY="0.7">
                         <path
                             android:fillColor="?attr/colorPrimaryContainer"
-                            android:pathData="@string/sona_mark_cookie_path" />
+                            android:pathData="@string/rinu_mark_cookie_path" />
                     </group>
                 </group>
 
@@ -48,7 +48,7 @@
                     android:translateY="86.4">
                     <path
                         android:fillColor="?attr/colorOnPrimaryContainer"
-                        android:pathData="@string/sona_mark_note_path" />
+                        android:pathData="@string/rinu_mark_note_path" />
                 </group>
 
                 <group
@@ -56,11 +56,11 @@
                     android:scaleY="6.095"
                     android:translateX="96.76"
                     android:translateY="86.4">
-                    <clip-path android:pathData="@string/sona_mark_note_path" />
+                    <clip-path android:pathData="@string/rinu_mark_note_path" />
                     <path
                         android:name="placeholder"
                         android:fillColor="@android:color/transparent"
-                        android:pathData="@string/sona_mark_note_path"
+                        android:pathData="@string/rinu_mark_note_path"
                         android:strokeColor="?attr/colorPrimaryContainer"
                         android:strokeWidth="7.2"
                         android:strokeLineCap="round"
@@ -79,7 +79,7 @@
                     <path
                         android:fillAlpha="0.32"
                         android:fillColor="?attr/colorOnPrimaryContainer"
-                        android:pathData="@string/sona_mark_note_path" />
+                        android:pathData="@string/rinu_mark_note_path" />
                 </group>
             </group>
         </vector>

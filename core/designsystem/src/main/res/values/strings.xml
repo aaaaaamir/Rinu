@@ -91,7 +91,7 @@
     <string name="palette_candy">Candy</string>
     <string name="palette_rainbow">Rainbow</string>
 
-    <!-- A list's rows - see SonaListRow -->
+    <!-- A list's rows - see RinuListRow -->
     <string name="list_row_more_options">More options</string>
     <string name="list_row_reorder">Reorder</string>
     <string name="list_row_pinned">Pinned</string>
@@ -106,7 +106,7 @@
     <string name="settings_download_remove">Remove</string>
     <string name="settings_recent_search_forget">Forget</string>
 
-    <!-- Every list's sort sheet - see SonaSortSheet -->
+    <!-- Every list's sort sheet - see RinuSortSheet -->
     <string name="sort_action">Sort</string>
     <string name="sort_by">Sort by</string>
     <string name="sort_direction">Direction</string>

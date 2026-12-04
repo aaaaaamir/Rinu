@@ -27,7 +27,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Sona"
+rootProject.name = "Rinu"
 
 include(":app")
 include(":core:common")

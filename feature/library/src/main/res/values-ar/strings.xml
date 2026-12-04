@@ -139,7 +139,7 @@
     <string name="delete_track_title">حذف العنصر</string>
     <string name="delete_track_message">سيُحذف ملفه من هذا الجهاز. لا يمكن التراجع عن ذلك.</string>
     <string name="delete_tracks_message">ستُحذف ملفاتها من هذا الجهاز. لا يمكن التراجع عن ذلك.</string>
-    <string name="delete_needs_all_files">بعد ذلك، اسمح لـ Sona بإدارة كل الملفات، فيحذف دون أن يسألك Android في كل مرة.</string>
+    <string name="delete_needs_all_files">بعد ذلك، اسمح لـ Rinu بإدارة كل الملفات، فيحذف دون أن يسألك Android في كل مرة.</string>
     <string name="delete_track_done">تم الحذف</string>
     <string name="delete_track_failed">تعذّر حذف العنصر</string>
     <string name="delete_tracks_failed">تعذّر حذف العناصر</string>
@@ -147,7 +147,7 @@
     <string name="private_add_some_title">إضافة %1$s إلى المجلد الخاص</string>
     <string name="private_add_message">يغادر مكتبتك إلى المجلد الخاص، الذي لا يفتحه أحد سواك.</string>
     <string name="private_add_some_message">تغادر مكتبتك إلى المجلد الخاص، الذي لا يفتحه أحد سواك.</string>
-    <string name="private_add_needs_all_files">بعد ذلك، اسمح لـ Sona بإدارة كل الملفات، فينقل دون أن يسألك Android في كل مرة.</string>
+    <string name="private_add_needs_all_files">بعد ذلك، اسمح لـ Rinu بإدارة كل الملفات، فينقل دون أن يسألك Android في كل مرة.</string>
     <string name="private_add_done">أُضيف إلى المجلد الخاص</string>
     <string name="private_add_failed">تعذّرت الإضافة إلى المجلد الخاص</string>
     <plurals name="exclude_folders_title">
@@ -223,7 +223,7 @@
         <item quantity="other">لا يمكن حذف %d عنصر</item>
     </plurals>
     <string name="library_permission_title">الإذن مطلوب</string>
-    <string name="library_permission_message">يحتاج Sona إلى الوصول إلى ملفاتك لعرض مكتبتك.</string>
+    <string name="library_permission_message">يحتاج Rinu إلى الوصول إلى ملفاتك لعرض مكتبتك.</string>
     <string name="library_scanning_title">جارٍ فحص مكتبتك…</string>
     <string name="library_scanning_message">لن يستغرق ذلك سوى لحظة.</string>
     <string name="library_empty_message">أضف بعض الموسيقى إلى جهازك لتراها هنا.</string>
@@ -398,7 +398,7 @@
     <string name="stats_new_this_month">شُغّلت لأول مرة هذا الشهر</string>
     <string name="stats_new_in">شُغّلت لأول مرة في %1$s</string>
     <string name="stats_first_since">أول مرة منذ %1$s</string>
-    <string name="stats_old_note">مرات التشغيل هذه من قبل أن يحفظ Sona التواريخ، لذلك تظهر في كل الوقت فقط. يبدأ وقت الاستماع والرسوم مع أغنيتك التالية.</string>
+    <string name="stats_old_note">مرات التشغيل هذه من قبل أن يحفظ Rinu التواريخ، لذلك تظهر في كل الوقت فقط. يبدأ وقت الاستماع والرسوم مع أغنيتك التالية.</string>
     <string name="stats_first_title">يظهر استماعك هنا</string>
     <string name="stats_first_summary">شغّل شيئًا ليبدأ هذا الأسبوع بالامتلاء.</string>
     <string name="stats_shuffle_all">تشغيل عشوائي</string>

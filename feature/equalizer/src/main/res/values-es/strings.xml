@@ -4,7 +4,7 @@
     <string name="eq_open_system_equalizer">Abrir el ecualizador del sistema</string>
     <string name="eq_sound_shaping_on">El ajuste de sonido está activado</string>
     <string name="eq_sound_shaping_off">El ajuste de sonido está desactivado</string>
-    <string name="eq_enable_description">Aplica estos controles a la reproducción de Sona</string>
+    <string name="eq_enable_description">Aplica estos controles a la reproducción de Rinu</string>
     <string name="eq_control_mode">Modo de control</string>
     <string name="eq_basic">Básico</string>
     <string name="eq_advanced">Avanzado</string>

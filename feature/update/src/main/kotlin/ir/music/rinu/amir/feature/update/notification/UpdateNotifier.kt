@@ -1,0 +1,70 @@
+package ir.music.rinu.amir.feature.update.notification
+
+import android.app.PendingIntent
+import android.content.Context
+import androidx.core.app.NotificationCompat
+import androidx.core.app.NotificationManagerCompat
+import androidx.core.content.edit
+import ir.music.rinu.amir.core.common.notification.RinuNotificationChannel
+import ir.music.rinu.amir.core.common.notification.RinuNotificationId
+import ir.music.rinu.amir.core.common.notification.RinuNotifications
+import ir.music.rinu.amir.feature.update.R
+import ir.music.rinu.amir.feature.update.UpdateService
+import ir.music.rinu.amir.feature.update.github.Release
+import ir.music.rinu.amir.feature.update.installedBuild
+
+/**
+ * The update notification - ArchiveTune's `UpdateNotificationManager`: one per version, opening the Updates
+ * screen. Either a new version is out, with a Download action that starts the in-app download straight away
+ * ([notifyAvailable]) - or it is already downloaded, and waits only for the user to install it ([notifyReady]).
+ */
+object UpdateNotifier {
+    private const val PREFS = "update_notifier"
+    private const val KEY_LAST_NOTIFIED_VERSION = "last_notified_version"
+    private const val KEY_LAST_READY_VERSION = "last_ready_version"
+
+    /** Takes the notification down - what turning update notifications off does. */
+    fun dismiss(context: Context) {
+        RinuNotifications.cancel(context, RinuNotificationId.UPDATE_AVAILABLE)
+    }
+
+    /** Notifies of [release] - once: a version already announced is not announced again. */
+    internal fun notifyAvailable(context: Context, release: Release) {
+        notifyOnce(context, KEY_LAST_NOTIFIED_VERSION, release.versionName) {
+            setContentText(context.getString(R.string.update_notification_text, release.versionName))
+            if (release.apkFor(context.installedBuild()) != null) {
+                addAction(
+                    R.drawable.ic_update,
+                    context.getString(R.string.update_notification_download),
+                    PendingIntent.getForegroundService(
+                        context,
+                        1,
+                        UpdateService.startIntent(context, release),
+                        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+                    ),
+                )
+            }
+        }
+    }
+
+    /** Notifies that [versionName] is downloaded and needs the user to install it - once, as [notifyAvailable]. */
+    internal fun notifyReady(context: Context, versionName: String) {
+        notifyOnce(context, KEY_LAST_READY_VERSION, versionName) {
+            setContentText(context.getString(R.string.update_notification_ready_text, versionName))
+        }
+    }
+
+    private fun notifyOnce(context: Context, key: String, versionName: String, content: NotificationCompat.Builder.() -> Unit) {
+        val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        if (prefs.getString(key, null) == versionName) return
+        if (!NotificationManagerCompat.from(context).areNotificationsEnabled()) return
+        val notification = RinuNotifications.builder(context, RinuNotificationChannel.UPDATE_ALERTS)
+            .setContentTitle(context.getString(R.string.update_notification_title))
+            .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+            .setAutoCancel(true)
+            .apply(content)
+            .build()
+        RinuNotifications.post(context, RinuNotificationId.UPDATE_AVAILABLE, notification)
+        prefs.edit { putString(key, versionName) }
+    }
+}

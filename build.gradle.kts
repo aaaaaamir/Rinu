@@ -47,10 +47,10 @@ subprojects {
 
 // Every button presses as the design system says - Material 3 Expressive's shape morph, tightening while held - and every
 // dialog is the design system's. Nothing about a plain Material button or dialog fails to compile, so this is what does:
-// a new screen gets the app's look or no build. See CLAUDE.md.
+// a new screen gets the app's look or no build.
 val checkExpressiveComponents by tasks.registering {
     group = "verification"
-    description = "Fails on a Material 3 button without press shapes, or a dialog that is not SonaDialog."
+    description = "Fails on a Material 3 button without press shapes, or a dialog that is not RinuDialog."
     val sources = fileTree(rootDir) {
         include("**/src/main/kotlin/**/*.kt")
         exclude("**/build/**")
@@ -77,7 +77,7 @@ val checkExpressiveComponents by tasks.registering {
                 }
                 .map { "${lineOf(it.range.first)}: ${it.groupValues[1]} needs shapes = buttonPressShapes() or iconButtonPressShapes()" }
             val rawDialog = if ("import androidx.compose.material3.AlertDialog\n" in text) {
-                listOf("${file.path}: use SonaDialog with actionButton, not AlertDialog")
+                listOf("${file.path}: use RinuDialog with actionButton, not AlertDialog")
             } else {
                 emptyList()
             }

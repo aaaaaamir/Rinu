@@ -14,7 +14,7 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
-        android:name=".SonaApplication"
+        android:name=".RinuApplication"
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
@@ -22,7 +22,7 @@
         android:requestLegacyExternalStorage="true"
         android:roundIcon="@mipmap/ic_launcher"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Sona">
+        android:theme="@style/Theme.Rinu">
 
         <!-- The language picked in Settings, kept by AppCompat itself below Android 13 - the system keeps it from 13 on. -->
         <service
@@ -45,8 +45,8 @@
         </activity>
 
         <!--
-            A link shared to Sona opens the download screen on it, to choose how - Quick download is the other way. Handed on
-            to Sona's own window, so a share never opens a second copy of the app: see SharedLinkActivity.
+            A link shared to Rinu opens the download screen on it, to choose how - Quick download is the other way. Handed on
+            to Rinu's own window, so a share never opens a second copy of the app: see SharedLinkActivity.
         -->
         <activity
             android:name=".share.SharedLinkActivity"
@@ -63,9 +63,9 @@
         </activity>
 
         <!--
-            A track or a video opened with Sona from another app - a file manager's "Open with", or a share - played in a
-            popup over that app rather than in Sona: see OpenMediaActivity. A task of its own, so it opens over that app
-            whatever of Sona is open; kept out of Recents, as it closes once it leaves the screen.
+            A track or a video opened with Rinu from another app - a file manager's "Open with", or a share - played in a
+            popup over that app rather than in Rinu: see OpenMediaActivity. A task of its own, so it opens over that app
+            whatever of Rinu is open; kept out of Recents, as it closes once it leaves the screen.
         -->
         <activity
             android:name=".open.OpenMediaActivity"
@@ -74,7 +74,7 @@
             android:exported="true"
             android:launchMode="singleTask"
             android:taskAffinity=""
-            android:theme="@style/Theme.Sona.Popup">
+            android:theme="@style/Theme.Rinu.Popup">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />

@@ -1,0 +1,127 @@
+package ir.music.rinu.amir.feature.download
+
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.graphics.Color
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import ir.music.rinu.amir.core.designsystem.R as DesignR
+import ir.music.rinu.amir.core.designsystem.component.RinuActionButtonGroup
+import ir.music.rinu.amir.core.designsystem.component.RinuCoverArt
+import ir.music.rinu.amir.core.designsystem.component.RinuListRow
+import ir.music.rinu.amir.core.designsystem.component.actionButton
+import ir.music.rinu.amir.core.designsystem.component.rememberSelectionState
+import ir.music.rinu.amir.core.designsystem.component.sheet.RinuColumnBottomSheet
+import ir.music.rinu.amir.core.designsystem.icon.RinuIcons
+import ir.music.rinu.amir.core.designsystem.theme.RinuComponentStyle
+import ir.music.rinu.amir.core.model.DownloadKind
+
+/**
+ * What the library holds of the link open, as it is looked for - see [LibraryCheck] - for [kind] in [form], among [urls]: looking,
+ * with what it may have found already; then what it found, or that it holds none. Always there, so a sheet stays still as it is
+ * answered.
+ */
+@Composable
+internal fun LibraryCheckLine(check: LibraryCheck?, kind: DownloadKind, form: DownloadForm, urls: Set<String>, modifier: Modifier = Modifier) {
+    val found = check?.of(kind, form).orEmpty().filterKeys { it in urls }
+    val first = found.values.firstOrNull()?.firstOrNull()
+    val isLooking = check != null && !check.isDone
+    Row(modifier = modifier.fillMaxWidth().padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+        when {
+            isLooking -> CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
+            first == null -> Icon(RinuIcons.LibraryAdd, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(16.dp))
+            else -> Icon(RinuIcons.Verified, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(16.dp))
+        }
+        Text(
+            text = when {
+                first != null && urls.size > 1 -> pluralStringResource(R.plurals.download_copies_some, found.size, found.size)
+                first != null -> copyLine(first)
+                isLooking -> stringResource(R.string.download_checking_library)
+                else -> stringResource(R.string.download_copy_none)
+            },
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.padding(start = 8.dp),
+        )
+    }
+}
+
+/** What [copy] is, said: the very one - or one like it, and how sure that is. */
+@Composable
+private fun copyLine(copy: LibraryCopy): String =
+    if (copy.isExact) stringResource(R.string.download_copy_exact, copy.title) else stringResource(R.string.download_copy_likely, copy.title, copy.confidence)
+
+/**
+ * What was asked that the library holds already - opened as Download is pressed, where the look through the library has found
+ * some of it: each copy found, picked to be downloaded again, none to begin with; then Download, of the rest and those picked.
+ * Cancel first.
+ */
+@Composable
+internal fun AlreadySavedSheet(sheet: LinkSheet.AlreadySaved, viewModel: DownloadViewModel) {
+    val check by viewModel.libraryCheck.collectAsStateWithLifecycle()
+    val picks = rememberSelectionState()
+    val copies = check?.of(sheet.kind, sheet.form).orEmpty()
+    val urls = sheet.requests.map(DownloadRequest::url).toSet()
+    val found = sheet.requests.filter { it.url in copies }
+    val count = sheet.requests.size - found.size + found.count { picks.isSelected(it.url) }
+    val cancelLabel = stringResource(DesignR.string.confirmation_dialog_cancel)
+    val downloadLabel = if (sheet.requests.size == 1) {
+        stringResource(R.string.download_fix_download_anyway)
+    } else {
+        pluralStringResource(R.plurals.download_download_count, count, count)
+    }
+    RinuColumnBottomSheet(onDismissRequest = viewModel::onDismissLink, title = stringResource(R.string.download_failure_already_saved)) { scope ->
+        LibraryCheckLine(check, sheet.kind, sheet.form, urls, Modifier.padding(horizontal = RinuComponentStyle.ContentHorizontalPadding, vertical = 8.dp))
+        if (found.isNotEmpty()) {
+            Text(
+                pluralStringResource(R.plurals.download_copies_found, found.size, found.size),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp),
+            )
+        }
+        LazyColumn(modifier = Modifier.weight(1f, fill = false)) {
+            items(found, key = DownloadRequest::url) { request ->
+                val copy = copies.getValue(request.url).first()
+                RinuListRow(
+                    title = request.title ?: hostOf(request.url),
+                    subtitle = copyLine(copy),
+                    selection = picks,
+                    selectionKey = request.url,
+                    // Picking is all this list is for: a tap picks.
+                    onClick = { picks.toggle(request.url) },
+                    onOpenOptions = null,
+                    containerColor = Color.Transparent,
+                    cover = { isSelected -> RinuCoverArt(coverArtUri = request.thumbnailUrl, contentDescription = null, isSelected = isSelected) },
+                )
+            }
+        }
+        RinuActionButtonGroup(modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 16.dp)) {
+            actionButton(label = cancelLabel, onClick = { scope.dismiss() })
+            actionButton(label = downloadLabel, enabled = !(sheet.requests.size > 1 && count == 0), onClick = {
+                if (sheet.requests.size == 1) {
+                    viewModel.onDownloadAgain(sheet, urls)
+                } else {
+                    viewModel.onDownloadAgain(sheet, found.map { it.url }.filter(picks::isSelected).toSet())
+                }
+            })
+        }
+    }
+}

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Sona</string>
+    <string name="app_name">Rinu</string>
     <string name="quick_play_shortcut_shuffle_short">عشوائي</string>
     <string name="quick_play_shortcut_shuffle_long">تشغيل الكل عشوائيًا</string>
     <string name="quick_play_shortcut_play_short">تشغيل</string>
@@ -14,5 +14,5 @@
     <string name="app_settings">الإعدادات</string>
     <string name="track_popup_failed">تعذّر تشغيل هذا الملف</string>
     <string name="storage_access_title">اسمح بالوصول إلى ملفاتك</string>
-    <string name="storage_access_message">يبني Sona مكتبتك من الموسيقى والفيديوهات الموجودة على هذا الجهاز، ويعدّلها وينقلها ويحذفها عندما تطلب ذلك. يمنح Android هذا الإذن من صفحة الإعدادات الخاصة به.</string>
+    <string name="storage_access_message">يبني Rinu مكتبتك من الموسيقى والفيديوهات الموجودة على هذا الجهاز، ويعدّلها وينقلها ويحذفها عندما تطلب ذلك. يمنح Android هذا الإذن من صفحة الإعدادات الخاصة به.</string>
 </resources>

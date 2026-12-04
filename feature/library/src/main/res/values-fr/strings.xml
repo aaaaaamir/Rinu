@@ -118,7 +118,7 @@
     <string name="delete_track_title">Supprimer l’élément</string>
     <string name="delete_track_message">Son fichier est supprimé de cet appareil. Cette action est irréversible.</string>
     <string name="delete_tracks_message">Leurs fichiers sont supprimés de cet appareil. Cette action est irréversible.</string>
-    <string name="delete_needs_all_files">Ensuite, autorisez Sona à gérer tous les fichiers : la suppression se fera sans qu’Android demande à chaque fois.</string>
+    <string name="delete_needs_all_files">Ensuite, autorisez Rinu à gérer tous les fichiers : la suppression se fera sans qu’Android demande à chaque fois.</string>
     <string name="delete_track_done">Supprimé</string>
     <string name="delete_track_failed">Impossible de supprimer l’élément</string>
     <string name="delete_tracks_failed">Impossible de supprimer les éléments</string>
@@ -126,7 +126,7 @@
     <string name="private_add_some_title">Ajouter %1$s au Dossier privé</string>
     <string name="private_add_message">Il quitte votre bibliothèque pour le Dossier privé, que vous seul pouvez ouvrir.</string>
     <string name="private_add_some_message">Ils quittent votre bibliothèque pour le Dossier privé, que vous seul pouvez ouvrir.</string>
-    <string name="private_add_needs_all_files">Ensuite, autorisez Sona à gérer tous les fichiers : le déplacement se fera sans qu’Android demande à chaque fois.</string>
+    <string name="private_add_needs_all_files">Ensuite, autorisez Rinu à gérer tous les fichiers : le déplacement se fera sans qu’Android demande à chaque fois.</string>
     <string name="private_add_done">Ajouté au Dossier privé</string>
     <string name="private_add_failed">Impossible d’ajouter au Dossier privé</string>
     <plurals name="exclude_folders_title">
@@ -175,7 +175,7 @@
         <item quantity="other">%d éléments ne peuvent pas être supprimés</item>
     </plurals>
     <string name="library_permission_title">Autorisation nécessaire</string>
-    <string name="library_permission_message">Sona a besoin d’accéder à vos fichiers pour afficher votre bibliothèque.</string>
+    <string name="library_permission_message">Rinu a besoin d’accéder à vos fichiers pour afficher votre bibliothèque.</string>
     <string name="library_scanning_title">Analyse de votre bibliothèque…</string>
     <string name="library_scanning_message">Cela ne prend qu’un instant.</string>
     <string name="library_empty_message">Ajoutez de la musique à votre appareil pour la voir ici.</string>
@@ -344,7 +344,7 @@
     <string name="stats_new_this_month">Lu pour la première fois ce mois-ci</string>
     <string name="stats_new_in">Lu pour la première fois en %1$s</string>
     <string name="stats_first_since">Première fois depuis %1$s</string>
-    <string name="stats_old_note">Ces lectures datent d’avant que Sona garde les dates, donc elles n’apparaissent que dans Depuis toujours. Le temps d’écoute et les graphiques commencent avec votre prochaine chanson.</string>
+    <string name="stats_old_note">Ces lectures datent d’avant que Rinu garde les dates, donc elles n’apparaissent que dans Depuis toujours. Le temps d’écoute et les graphiques commencent avec votre prochaine chanson.</string>
     <string name="stats_first_title">Vos écoutes apparaissent ici</string>
     <string name="stats_first_summary">Lisez quelque chose et cette semaine commencera à se remplir.</string>
     <string name="stats_shuffle_all">Lecture aléatoire</string>
