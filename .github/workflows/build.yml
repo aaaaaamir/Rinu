@@ -136,10 +136,16 @@ jobs:
         run: |
           for log in build.log tests.log; do
             if [ -f "$log" ]; then
-              grep -E "^e: |error:|What went wrong|Execution failed for task|FAILED|> Task .* FAILED" "$log" | head -50 | while IFS= read -r line; do
+              grep -E "^e: |error:|What went wrong|Execution failed for task|FAILED|> Task .* FAILED|Cannot locate|not found|Caused by|Unresolved" "$log" | head -60 | while IFS= read -r line; do
                 echo "::error::${line}"
               done
+              echo "--- tail of $log ---"
+              tail -n 40 "$log" | while IFS= read -r line; do echo "::error::${line}"; done
             fi
+          done
+          # Failed JUnit test names and messages, from the XML reports.
+          find . -path "*/test-results/*" -name "*.xml" 2>/dev/null | while IFS= read -r f; do
+            grep -E "<testcase|<failure" "$f" | head -40 | while IFS= read -r line; do echo "::error::${line}"; done
           done
 
       # APKs are already compressed, so the artifact is stored without zipping
