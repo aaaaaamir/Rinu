@@ -38,12 +38,6 @@ private const val MiniCoverAlpha = 0.88f
 private const val MiniCoverVeilAlpha = 0.28f
 
 /**
- * With no cover to blur - or one that never opens - the theme's surface stands in nearly opaque, so only a hint of
- * what is beneath shows past it rather than the whole list reading through the mini player.
- */
-private const val MiniNoCoverAlpha = 0.95f
-
-/**
  * How far the no-cover surface is drawn toward the theme's [androidx.compose.material3.ColorScheme.primaryContainer]
  * - its boldest tinted tone - so the theme's own colour shows strongly rather than as a near-neutral grey. The
  * container stays dark in a dark theme and light in a light one, so the mini player's own text still reads over it.
@@ -146,7 +140,12 @@ internal fun MiniPlayerBackground(
 private fun MiniBlurredCover(coverArtUri: String?, surface: Color, modifier: Modifier = Modifier) {
     val noCover = lerp(surface, MaterialTheme.colorScheme.primaryContainer, MiniNoCoverTint)
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || coverArtUri == null) {
-        Box(modifier = modifier.background(noCover.copy(alpha = MiniNoCoverAlpha)))
+        // No cover to blur: the theme's tone stands in for it, drawn at the cover's own transparency and veiled the
+        // same, so this looks exactly as see-through as a blurred cover does.
+        Box(modifier = modifier) {
+            Box(modifier = Modifier.fillMaxSize().background(noCover.copy(alpha = MiniCoverAlpha)))
+            Box(modifier = Modifier.fillMaxSize().background(surface.copy(alpha = MiniCoverVeilAlpha)))
+        }
         return
     }
     AnimatedContent(
@@ -163,7 +162,8 @@ private fun MiniBlurredCover(coverArtUri: String?, surface: Color, modifier: Mod
         var coverLoaded by remember(artworkUri) { mutableStateOf(false) }
         Box(modifier = Modifier.fillMaxSize()) {
             if (!coverLoaded) {
-                Box(modifier = Modifier.fillMaxSize().background(noCover.copy(alpha = MiniNoCoverAlpha)))
+                // The themed tone at the cover's own alpha; the veil below completes the same transparency.
+                Box(modifier = Modifier.fillMaxSize().background(noCover.copy(alpha = MiniCoverAlpha)))
             }
             AsyncImage(
                 model = artworkUri,
