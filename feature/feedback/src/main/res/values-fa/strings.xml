@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="feedback_title">ارسال بازخورد</string>
+    <string name="feedback_intro">چیزی کار نمی‌کند، خیلی کوچک است یا گیج‌کننده؟ یا ایده‌ای برای بهتر کردن Rinu دارید؟ با زبان خودتان به ما بگویید.</string>
+    <string name="feedback_message_hint">مثلاً: دکمه‌های پخش‌کننده آن‌قدر کوچک‌اند که نمی‌شود روی آن‌ها زد</string>
+    <string name="feedback_add_media">افزودن نماگرفت یا ویدیو</string>
+    <string name="feedback_include_diagnostics">گنجاندن جزئیات گوشی و گزارش برنامه</string>
+    <string name="feedback_include_diagnostics_summary">به یافتن مشکل کمک می‌کند: %1$s</string>
+    <string name="feedback_send">ارسال</string>
+    <string name="feedback_send_with">ارسال بازخورد با</string>
+    <string name="feedback_no_email_app">برنامهٔ ایمیلی برای ارسال نیست. به‌جایش آن را در GitHub ارسال کنید.</string>
+    <string name="feedback_post_on_github">در GitHub ارسال کنید</string>
+    <string name="feedback_github_note">عمومی، با حساب GitHub. نماگرفت‌هایتان را در صفحه‌ای که باز می‌شود اضافه کنید.</string>
+    <string name="feedback_crash_title">Rinu از کار افتاد</string>
+    <string name="feedback_crash_message">آخرین بار که باز بود به‌طور غیرمنتظره بسته شد. می‌خواهید به ما خبر دهید؟ فقط یک ضربه لازم است — جزئیات خودکار اضافه می‌شوند.</string>
+    <string name="feedback_crash_not_now">الان نه</string>
+    <string name="feedback_crash_report">گزارش</string>
+    <string name="feedback_crash_message_prefill">Rinu به‌طور غیرمنتظره بسته شد.</string>
+</resources>

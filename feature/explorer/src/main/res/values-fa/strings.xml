@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="explorer_all_folders">همهٔ پوشه‌ها</string>
+    <string name="explorer_internal_storage">حافظهٔ داخلی</string>
+    <string name="explorer_section_folders">پوشه‌ها</string>
+    <string name="explorer_section_music">موسیقی</string>
+    <string name="explorer_section_videos">ویدیوها</string>
+    <string name="explorer_pick">انتخاب</string>
+    <string name="explorer_unpick">لغو انتخاب</string>
+    <string name="explorer_deselect_all">لغو انتخاب همه</string>
+    <string name="explorer_empty_title">اینجا چیزی نیست</string>
+    <string name="explorer_empty_message">این پوشه موسیقی یا ویدیویی ندارد.</string>
+    <plurals name="explorer_files">
+        <item quantity="one">%d فایل</item>
+        <item quantity="other">%d فایل</item>
+    </plurals>
+</resources>

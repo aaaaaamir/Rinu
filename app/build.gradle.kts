@@ -109,6 +109,7 @@ android {
                 keyPassword = keystoreProperties["keyPassword"].toString()
                 storeFile = file(keystoreProperties["storeFile"]!!)
                 storePassword = keystoreProperties["storePassword"].toString()
+                storeType = (keystoreProperties["storeType"] ?: "JKS").toString()
             }
         }
     }

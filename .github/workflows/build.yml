@@ -7,10 +7,10 @@ name: Build
 #   - Pushing a tag v<version>, or a manual dispatch with "release" enabled, also
 #     publishes a GitHub release with the APKs attached.
 #
-# Signing is optional: if the KEYSTORE_BASE64 / KEYSTORE_PASSWORD / KEY_ALIAS /
-# KEY_PASSWORD secrets are set, the APKs are signed with that key; otherwise they
-# are built unsigned (the build still succeeds - they just need signing before
-# they can be installed).
+# Signing: if the KEYSTORE_BASE64 / KEYSTORE_PASSWORD / KEY_ALIAS / KEY_PASSWORD
+# secrets are set, the APKs are signed with that production key; otherwise they
+# are signed with the committed TEST key (ci/rinu-test-key.p12) so they install
+# on a device. The test key is public - for testing only, never for shipping.
 
 on:
   workflow_dispatch:
@@ -70,8 +70,8 @@ jobs:
           echo "version=${V}" >> "$GITHUB_OUTPUT"
           echo "Building Rinu ${V}"
 
-      # Optional: restore the signing keystore from secrets. Without it the
-      # release APKs are built unsigned, which still completes successfully.
+      # Restore the signing keystore: the production key from secrets when set,
+      # otherwise the committed test key, so the APKs are always installable.
       - name: Restore signing keystore
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
@@ -91,9 +91,18 @@ jobs:
               echo "keyAlias=${KEY_ALIAS}"
               echo "keyPassword=${KEY_PASSWORD}"
             } > keystore.properties
-            echo "Signing keystore restored."
+            echo "Production signing keystore restored."
           else
-            echo "::warning::No KEYSTORE_BASE64 secret set - building UNSIGNED release APKs."
+            # No production key: sign with the committed TEST key so the APKs are
+            # installable. This key is public and for testing only - never ship it.
+            {
+              echo "storeFile=${GITHUB_WORKSPACE}/ci/rinu-test-key.p12"
+              echo "storePassword=rinu-test"
+              echo "keyAlias=rinu-test"
+              echo "keyPassword=rinu-test"
+              echo "storeType=PKCS12"
+            } > keystore.properties
+            echo "::warning::Signing with the public TEST key (ci/rinu-test-key.p12) - installable, for testing only."
           fi
 
       - name: Build release APKs

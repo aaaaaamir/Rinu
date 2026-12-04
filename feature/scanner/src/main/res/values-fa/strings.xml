@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="scan_notification_title">در حال پویش دوبارهٔ کتابخانه‌تان</string>
+    <string name="scan_step_reading_media_store">در حال خواندن موسیقی‌تان…</string>
+    <string name="scan_step_searching_storage">در حال جست‌وجوی فایل‌های جدید در حافظه…</string>
+    <string name="scan_step_reading_tags">خواندن فایل‌های جدید · %1$d از %2$d</string>
+    <string name="scan_step_saving">در حال ذخیرهٔ کتابخانه‌تان…</string>
+    <string name="scan_done">کتابخانه دوباره پویش شد</string>
+    <string name="scan_failed">پویش دوبارهٔ کتابخانه ممکن نشد</string>
+</resources>
