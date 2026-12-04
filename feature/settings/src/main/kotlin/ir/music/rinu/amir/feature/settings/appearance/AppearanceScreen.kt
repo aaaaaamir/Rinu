@@ -53,6 +53,11 @@ private val playerBackgroundOptions = PlayerBackgroundStyle.entries.filter {
     it != PlayerBackgroundStyle.BLUR || Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 }
 
+/** The mini player backgrounds this device can draw: its blurred cover needs Android 12's blur too. */
+private val miniPlayerBackgroundOptions = MiniPlayerBackgroundStyle.entries.filter {
+    it != MiniPlayerBackgroundStyle.BLUR || Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+}
+
 /** How the app looks: its language, its theme and colours, its typeface, the player, and how it moves. */
 data object AppearanceScreen : Screen {
     override val titleRes: Int get() = R.string.appearance_title
@@ -214,7 +219,7 @@ data object AppearanceScreen : Screen {
                     title = stringResource(R.string.player_background_title),
                     options = playerBackgroundOptions.map { playerBackgroundLabel(it) },
                     selectedIndex = playerBackgroundOptions.indexOf(player.background).coerceAtLeast(0),
-                    defaultIndex = playerBackgroundOptions.indexOf(PlayerBackgroundStyle.Default),
+                    defaultIndex = playerBackgroundOptions.indexOf(PlayerBackgroundStyle.Default).coerceAtLeast(0),
                     onSelect = { viewModel.setPlayerBackground(playerBackgroundOptions[it]) },
                 )
                 FoldingColumn(visible = player.background == PlayerBackgroundStyle.CUSTOM) {
@@ -226,10 +231,10 @@ data object AppearanceScreen : Screen {
                 }
                 SettingsChoiceItem(
                     title = stringResource(R.string.mini_player_background_title),
-                    options = MiniPlayerBackgroundStyle.entries.map { miniPlayerBackgroundLabel(it) },
-                    selectedIndex = player.miniPlayerBackground.ordinal,
-                    defaultIndex = MiniPlayerBackgroundStyle.Default.ordinal,
-                    onSelect = { viewModel.setMiniPlayerBackground(MiniPlayerBackgroundStyle.entries[it]) },
+                    options = miniPlayerBackgroundOptions.map { miniPlayerBackgroundLabel(it) },
+                    selectedIndex = miniPlayerBackgroundOptions.indexOf(player.miniPlayerBackground).coerceAtLeast(0),
+                    defaultIndex = miniPlayerBackgroundOptions.indexOf(MiniPlayerBackgroundStyle.Default).coerceAtLeast(0),
+                    onSelect = { viewModel.setMiniPlayerBackground(miniPlayerBackgroundOptions[it]) },
                 )
                 SettingsChoiceItem(
                     title = stringResource(R.string.mini_player_button_title),
@@ -373,6 +378,7 @@ private fun miniPlayerBackgroundLabel(style: MiniPlayerBackgroundStyle): String 
         when (style) {
             MiniPlayerBackgroundStyle.FOLLOW_THEME -> R.string.background_follow_theme
             MiniPlayerBackgroundStyle.GRADIENT -> R.string.background_gradient
+            MiniPlayerBackgroundStyle.BLUR -> R.string.background_blur
             MiniPlayerBackgroundStyle.GLOW -> R.string.background_glow
         },
     )

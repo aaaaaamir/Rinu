@@ -92,8 +92,12 @@ val keystorePropertiesFile: File = rootProject.file("keystore.properties")
 
 // Release builds always emit per-ABI APKs + a universal one (store/sideload distribution);
 // debug stays a single fast universal APK. Pass -Psplits to force splits for any build type.
+// -Prinu.abis=arm64-v8a[,…] narrows which ABIs are built - CI builds only arm64 - and a narrowed
+// build skips the universal APK too, unless -Prinu.universal asks for it back.
 val isReleaseBuild = gradle.startParameter.taskNames.any { it.contains("Release", ignoreCase = true) }
 val splitApks = project.hasProperty("splits") || isReleaseBuild
+val requestedAbis = (project.findProperty("rinu.abis") as String?)
+    ?.split(',')?.map { it.trim() }?.filter { it.isNotEmpty() }?.takeIf { it.isNotEmpty() }
 
 android {
     namespace = "ir.music.rinu.amir"
@@ -130,8 +134,8 @@ android {
             abi {
                 isEnable = true
                 reset()
-                include("arm64-v8a", "armeabi-v7a", "x86", "x86_64")
-                isUniversalApk = true
+                include(*(requestedAbis ?: listOf("arm64-v8a", "armeabi-v7a", "x86", "x86_64")).toTypedArray())
+                isUniversalApk = requestedAbis == null || project.hasProperty("rinu.universal")
             }
         }
     }

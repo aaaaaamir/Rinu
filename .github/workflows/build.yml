@@ -1,11 +1,12 @@
 name: Build
 
-# Builds Rinu's release APKs. The first version is 1.0.0.
+# Builds Rinu's release APK - arm64 only for now, stored without re-zipping.
+# The first version is 1.0.0.
 #
 #   - Every push to main or an arena/* branch, and every pull request into main,
-#     builds the APKs and keeps them as the run's artifacts (a build check).
+#     builds the APK and keeps it as the run's artifact (a build check).
 #   - Pushing a tag v<version>, or a manual dispatch with "release" enabled, also
-#     publishes a GitHub release with the APKs attached.
+#     publishes a GitHub release with the APK attached.
 #
 # Signing: if the KEYSTORE_BASE64 / KEYSTORE_PASSWORD / KEY_ALIAS / KEY_PASSWORD
 # secrets are set, the APKs are signed with that production key; otherwise they
@@ -105,18 +106,24 @@ jobs:
             echo "::warning::Signing with the public TEST key (ci/rinu-test-key.p12) - installable, for testing only."
           fi
 
-      - name: Build release APKs
+      # Only the arm64 APK is built for now (-Prinu.abis): one ABI, no universal -
+      # the fastest build that still installs on practically every phone in use.
+      - name: Build release APK (arm64)
         run: >
           ./gradlew :app:assembleRelease
           "-Prinu.version=${{ steps.ver.outputs.version }}"
+          "-Prinu.abis=arm64-v8a"
           -Dorg.gradle.jvmargs="-Xmx5g -Dfile.encoding=UTF-8"
           --stacktrace
 
-      - name: Keep the APKs as artifacts
+      # APKs are already compressed, so the artifact is stored without zipping
+      # them again (compression-level 0) - quicker to upload and to download.
+      - name: Keep the APK as an artifact
         uses: actions/upload-artifact@v7
         with:
           name: rinu-${{ steps.ver.outputs.version }}-apks
           path: app/build/outputs/apk/release/*.apk
+          compression-level: 0
           retention-days: 30
           if-no-files-found: error
 

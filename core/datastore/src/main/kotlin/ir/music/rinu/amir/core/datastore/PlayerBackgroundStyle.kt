@@ -18,7 +18,7 @@ enum class PlayerBackgroundStyle {
     ;
 
     companion object {
-        /** What it is until the user chooses otherwise. */
-        val Default = FOLLOW_THEME
+        /** What it is until the user chooses otherwise. Devices without blur draw [BLUR_GRADIENT] instead. */
+        val Default = BLUR
     }
 }

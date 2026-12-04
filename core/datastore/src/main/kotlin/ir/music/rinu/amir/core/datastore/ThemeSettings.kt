@@ -155,8 +155,10 @@ class ThemeSettings @Inject constructor(
 }
 
 private fun Preferences.themeMode() = enum(THEME_MODE, ThemeMode.Default)
-private fun Preferences.pureBlack() = this[PURE_BLACK] ?: false
-private fun Preferences.dynamicColors() = this[DYNAMIC_COLORS] ?: true
+private fun Preferences.pureBlack() = this[PURE_BLACK] ?: true
+// Material You straight from the wallpaper by default: the cover-tinted dynamic colours stand aside
+// until asked for, so the wallpaper's own palette is what a fresh install reads in.
+private fun Preferences.dynamicColors() = this[DYNAMIC_COLORS] ?: false
 private fun Preferences.wallpaperColors() = this[WALLPAPER_COLORS] ?: true
 private fun Preferences.coverColors() = this[COVER_COLORS] ?: false
 private fun Preferences.font() = enum(FONT, AppFont.Default)
