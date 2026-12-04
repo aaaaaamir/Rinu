@@ -109,12 +109,63 @@ jobs:
       # Only the arm64 APK is built for now (-Prinu.abis): one ABI, no universal -
       # the fastest build that still installs on practically every phone in use.
       - name: Build release APK (arm64)
-        run: >
-          ./gradlew :app:assembleRelease
-          "-Prinu.version=${{ steps.ver.outputs.version }}"
-          "-Prinu.abis=arm64-v8a"
-          -Dorg.gradle.jvmargs="-Xmx5g -Dfile.encoding=UTF-8"
-          --stacktrace
+        shell: bash
+        run: |
+          set -o pipefail
+          ./gradlew :app:assembleRelease \
+            "-Prinu.version=${{ steps.ver.outputs.version }}" \
+            "-Prinu.abis=arm64-v8a" \
+            -Dorg.gradle.jvmargs="-Xmx5g -Dfile.encoding=UTF-8" \
+            --stacktrace 2>&1 | tee build.log
+
+      # The JVM unit tests for the modules carrying logic - the reverb's DSP among them. Fast, and they
+      # prove the maths without a device. Debug is the libraries' test build type; the code under test is
+      # the same in release.
+      - name: Unit tests (playback)
+        shell: bash
+        run: |
+          set -o pipefail
+          ./gradlew :feature:playback:testDebugUnitTest \
+            -Dorg.gradle.jvmargs="-Xmx5g -Dfile.encoding=UTF-8" \
+            --stacktrace 2>&1 | tee tests.log
+
+      # The runner's raw logs are not always reachable, so a failure's compiler errors are raised as
+      # annotations - readable straight from the run. At most ten per step are kept, so only the essentials.
+      - name: Surface build errors
+        if: failure()
+        shell: bash
+        run: |
+          if [ -f build.log ]; then
+            { grep -E "^e: |What went wrong|Execution failed for task|Cannot locate" build.log || true; } | head -10 | while IFS= read -r line; do
+              echo "::error::${line}"
+            done
+          fi
+
+      - name: Surface test failures
+        if: failure()
+        shell: bash
+        run: |
+          if [ -f tests.log ]; then
+            { grep -E "FAILED|tests completed|What went wrong|Cannot locate" tests.log || true; } | head -4 | while IFS= read -r line; do
+              echo "::error::${line}"
+            done
+          fi
+          python3 - <<'EOF'
+          import glob, xml.etree.ElementTree as ET
+          n = 0
+          for f in glob.glob('**/test-results/**/*.xml', recursive=True):
+              try:
+                  root = ET.parse(f).getroot()
+              except Exception:
+                  continue
+              for tc in root.iter('testcase'):
+                  for fail in list(tc.iter('failure')) + list(tc.iter('error')):
+                      msg = (fail.get('message') or fail.text or '')[:400].replace('\n', ' ')
+                      print(f"::error::{tc.get('classname')}.{tc.get('name')}: {msg}")
+                      n += 1
+                      if n >= 6:
+                          raise SystemExit
+          EOF
 
       # APKs are already compressed, so the artifact is stored without zipping
       # them again (compression-level 0) - quicker to upload and to download.

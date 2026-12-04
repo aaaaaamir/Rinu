@@ -18,6 +18,7 @@ import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
@@ -31,6 +32,19 @@ private const val MiniCoverAlpha = 0.88f
 
 /** The theme's surface over the cover, for the mini player's own text to read - lighter than the player's veil. */
 private const val MiniCoverVeilAlpha = 0.28f
+
+/**
+ * With no cover to blur, the theme's surface stands in at the same slight transparency the blurred cover keeps -
+ * so the default background never sits flat over what is beneath it.
+ */
+private const val MiniNoCoverAlpha = 0.91f
+
+/**
+ * How far the no-cover surface is drawn toward the theme's [androidx.compose.material3.ColorScheme.primaryContainer]
+ * - its boldest tinted tone - so the theme's own colour shows strongly rather than as a near-neutral grey. The
+ * container stays dark in a dark theme and light in a light one, so the mini player's own text still reads over it.
+ */
+private const val MiniNoCoverTint = 0.7f
 
 private const val MiniCoverCrossfadeMillis = 600
 
@@ -127,7 +141,8 @@ internal fun MiniPlayerBackground(
 @Composable
 private fun MiniBlurredCover(coverArtUri: String?, surface: Color, modifier: Modifier = Modifier) {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || coverArtUri == null) {
-        Box(modifier = modifier.background(surface))
+        val noCover = lerp(surface, MaterialTheme.colorScheme.primaryContainer, MiniNoCoverTint)
+        Box(modifier = modifier.background(noCover.copy(alpha = MiniNoCoverAlpha)))
         return
     }
     AnimatedContent(

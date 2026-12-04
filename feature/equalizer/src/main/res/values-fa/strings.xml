@@ -51,6 +51,13 @@
     <string name="eq_bass_boost_description">تقویت کوبش فرکانس پایین</string>
     <string name="eq_virtualizer">مجازی‌ساز</string>
     <string name="eq_virtualizer_description">گسترده‌تر کردن میدان استریوی محسوس</string>
+    <string name="eq_reverb">بازتاب</string>
+    <string name="eq_reverb_description">افزودن حس فضا و عمق به صدا</string>
+    <string name="eq_reverb_level">شدت بازتاب</string>
+    <string name="eq_reverb_level_description">چه مقدار بازتاب به صدا افزوده شود</string>
+    <string name="eq_reverb_size">اندازهٔ اتاق</string>
+    <string name="eq_reverb_low_cut">بم‌ها خشک بمانند</string>
+    <string name="eq_reverb_low_cut_description">فرکانس‌های پایین‌تر از این، بیرون از بازتاب می‌مانند</string>
     <string name="eq_decibels">%1$+.1f dB</string>
     <string name="eq_percent">%1$d%%</string>
     <string name="eq_frequency_hertz">%1$d Hz</string>

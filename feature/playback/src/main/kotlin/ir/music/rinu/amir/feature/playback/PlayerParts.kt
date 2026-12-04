@@ -7,12 +7,15 @@ import androidx.media3.common.C
 import androidx.media3.common.MimeTypes
 import androidx.media3.common.Player
 import androidx.media3.common.Timeline
+import androidx.media3.common.audio.AudioProcessor
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.DefaultDataSource
 import androidx.media3.exoplayer.DefaultRenderersFactory
 import androidx.media3.exoplayer.Renderer
+import androidx.media3.exoplayer.audio.AudioCapabilities
 import androidx.media3.exoplayer.audio.AudioRendererEventListener
 import androidx.media3.exoplayer.audio.AudioSink
+import androidx.media3.exoplayer.audio.DefaultAudioSink
 import androidx.media3.exoplayer.mediacodec.MediaCodecSelector
 import androidx.media3.exoplayer.mediacodec.MediaCodecUtil
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
@@ -30,8 +33,12 @@ import io.github.anilbeesetti.nextlib.media3ext.ffdecoder.FfmpegVideoRenderer
  * With [soundDelayMs], the sound is heard that much after the picture - see [DelayedAudioSink].
  */
 @OptIn(UnstableApi::class)
-internal fun rinuRenderersFactory(context: Context, soundDelayMs: (() -> Long)? = null): DefaultRenderersFactory =
-    RinuRenderersFactory(context, soundDelayMs)
+internal fun rinuRenderersFactory(
+    context: Context,
+    soundDelayMs: (() -> Long)? = null,
+    reverbProcessor: AudioProcessor? = null,
+): DefaultRenderersFactory =
+    RinuRenderersFactory(context, soundDelayMs, reverbProcessor)
         .setMediaCodecSelector(HardwarePictureCodecSelector)
         .setEnableDecoderFallback(true)
 
@@ -44,9 +51,25 @@ private val HardwarePictureCodecSelector = MediaCodecSelector { mimeType, requir
 
 /** Media3's renderers with FFmpeg's after them - leaving the subtitles to Media3's own, which the subtitles are read from. */
 @OptIn(UnstableApi::class)
-private class RinuRenderersFactory(context: Context, private val soundDelayMs: (() -> Long)?) : DefaultRenderersFactory(context) {
+private class RinuRenderersFactory(
+    context: Context,
+    private val soundDelayMs: (() -> Long)?,
+    private val reverbProcessor: AudioProcessor?,
+) : DefaultRenderersFactory(context) {
     override fun buildAudioSink(context: Context, enableFloatOutput: Boolean, enableAudioOutputPlaybackParameters: Boolean): AudioSink? {
-        val sink = super.buildAudioSink(context, enableFloatOutput, enableAudioOutputPlaybackParameters)
+        // With the reverb, the sink is built around it as Media3's own is, the processor in its chain; without,
+        // the factory's own sink stands.
+        val sink =
+            if (reverbProcessor != null) {
+                DefaultAudioSink.Builder(context)
+                    .setAudioCapabilities(AudioCapabilities.getCapabilities(context))
+                    .setEnableFloatOutput(enableFloatOutput)
+                    .setEnableAudioOutputPlaybackParameters(enableAudioOutputPlaybackParameters)
+                    .setAudioProcessors(arrayOf(reverbProcessor))
+                    .build()
+            } else {
+                super.buildAudioSink(context, enableFloatOutput, enableAudioOutputPlaybackParameters)
+            }
         return if (sink != null && soundDelayMs != null) DelayedAudioSink(sink, soundDelayMs) else sink
     }
 

@@ -42,10 +42,20 @@ data class EqualizerSound(
     val virtualizerStrength: Int = 0,
     /** Lowers the output by the highest band's boost, so boosting does not clip. */
     val autoHeadroomEnabled: Boolean = false,
+    /** Reverb: a sense of space blended into the sound. */
+    val reverbEnabled: Boolean = false,
+    /** The room's size - how long the reverb rings on, in [REVERB_AMOUNT_RANGE]. */
+    val reverbSize: Int = 500,
+    /** How much reverb is blended in, in [REVERB_AMOUNT_RANGE]. */
+    val reverbLevel: Int = 400,
+    /** Frequencies below this, in Hz, stay out of the reverb - the lows kept dry. [REVERB_LOW_CUT_RANGE_HZ]. */
+    val reverbLowCutHz: Int = 250,
 ) {
     companion object {
         val OUTPUT_GAIN_RANGE_MB = -1500..1500
         val STRENGTH_RANGE = 0..1000
+        val REVERB_AMOUNT_RANGE = 0..1000
+        val REVERB_LOW_CUT_RANGE_HZ = 20..1000
     }
 }
 
@@ -117,6 +127,10 @@ private fun EqualizerProfile.toJson(): JSONObject =
         .put("virtualizerStrength", sound.virtualizerStrength)
         .put("virtualizerEnabled", sound.virtualizerEnabled)
         .put("autoHeadroomEnabled", sound.autoHeadroomEnabled)
+        .put("reverbEnabled", sound.reverbEnabled)
+        .put("reverbSize", sound.reverbSize)
+        .put("reverbLevel", sound.reverbLevel)
+        .put("reverbLowCutHz", sound.reverbLowCutHz)
 
 private fun JSONArray.profiles(): List<EqualizerProfile> =
     (0 until length()).map { getJSONObject(it).toProfile() }
@@ -139,6 +153,11 @@ private fun JSONObject.toProfile(): EqualizerProfile {
             virtualizerEnabled = optionalBoolean("virtualizerEnabled") ?: (virtualizerStrength != 0),
             virtualizerStrength = virtualizerStrength,
             autoHeadroomEnabled = optBoolean("autoHeadroomEnabled"),
+            // A profile from before reverb existed reads it off, at the defaults it would have had.
+            reverbEnabled = optBoolean("reverbEnabled"),
+            reverbSize = optInt("reverbSize", 500).coerceIn(EqualizerSound.REVERB_AMOUNT_RANGE),
+            reverbLevel = optInt("reverbLevel", 400).coerceIn(EqualizerSound.REVERB_AMOUNT_RANGE),
+            reverbLowCutHz = optInt("reverbLowCutHz", 250).coerceIn(EqualizerSound.REVERB_LOW_CUT_RANGE_HZ),
         ),
     )
 }

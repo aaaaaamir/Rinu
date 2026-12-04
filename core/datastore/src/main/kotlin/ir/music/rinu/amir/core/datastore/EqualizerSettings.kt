@@ -28,6 +28,10 @@ private val BASS_BOOST_ENABLED = booleanPreferencesKey("bass_boost_enabled")
 private val BASS_BOOST_STRENGTH = intPreferencesKey("bass_boost_strength")
 private val VIRTUALIZER_ENABLED = booleanPreferencesKey("virtualizer_enabled")
 private val VIRTUALIZER_STRENGTH = intPreferencesKey("virtualizer_strength")
+private val REVERB_ENABLED = booleanPreferencesKey("reverb_enabled")
+private val REVERB_SIZE = intPreferencesKey("reverb_size")
+private val REVERB_LEVEL = intPreferencesKey("reverb_level")
+private val REVERB_LOW_CUT_HZ = intPreferencesKey("reverb_low_cut_hz")
 private val AUTO_HEADROOM_ENABLED = booleanPreferencesKey("auto_headroom_enabled")
 private val PROFILES = stringPreferencesKey("profiles")
 
@@ -67,6 +71,10 @@ class EqualizerSettings @Inject constructor(
                 bassBoostStrength = (preferences[BASS_BOOST_STRENGTH] ?: 0).coerceIn(EqualizerSound.STRENGTH_RANGE),
                 virtualizerEnabled = preferences[VIRTUALIZER_ENABLED] ?: false,
                 virtualizerStrength = (preferences[VIRTUALIZER_STRENGTH] ?: 0).coerceIn(EqualizerSound.STRENGTH_RANGE),
+                reverbEnabled = preferences[REVERB_ENABLED] ?: false,
+                reverbSize = (preferences[REVERB_SIZE] ?: 500).coerceIn(EqualizerSound.REVERB_AMOUNT_RANGE),
+                reverbLevel = (preferences[REVERB_LEVEL] ?: 400).coerceIn(EqualizerSound.REVERB_AMOUNT_RANGE),
+                reverbLowCutHz = (preferences[REVERB_LOW_CUT_HZ] ?: 250).coerceIn(EqualizerSound.REVERB_LOW_CUT_RANGE_HZ),
                 autoHeadroomEnabled = preferences[AUTO_HEADROOM_ENABLED] ?: false,
             ),
             profiles = decodeEqualizerProfiles(preferences[PROFILES]),
@@ -97,6 +105,17 @@ class EqualizerSettings @Inject constructor(
 
     suspend fun setVirtualizerStrength(strength: Int) =
         editManually { it[VIRTUALIZER_STRENGTH] = strength.coerceIn(EqualizerSound.STRENGTH_RANGE) }
+
+    suspend fun setReverbEnabled(enabled: Boolean) = editManually { it[REVERB_ENABLED] = enabled }
+
+    suspend fun setReverbSize(size: Int) =
+        editManually { it[REVERB_SIZE] = size.coerceIn(EqualizerSound.REVERB_AMOUNT_RANGE) }
+
+    suspend fun setReverbLevel(level: Int) =
+        editManually { it[REVERB_LEVEL] = level.coerceIn(EqualizerSound.REVERB_AMOUNT_RANGE) }
+
+    suspend fun setReverbLowCut(hz: Int) =
+        editManually { it[REVERB_LOW_CUT_HZ] = hz.coerceIn(EqualizerSound.REVERB_LOW_CUT_RANGE_HZ) }
 
     suspend fun setAutoHeadroomEnabled(enabled: Boolean) = editManually { it[AUTO_HEADROOM_ENABLED] = enabled }
 
@@ -189,6 +208,10 @@ class EqualizerSettings @Inject constructor(
         this[BASS_BOOST_STRENGTH] = sound.bassBoostStrength
         this[VIRTUALIZER_ENABLED] = sound.virtualizerEnabled
         this[VIRTUALIZER_STRENGTH] = sound.virtualizerStrength
+        this[REVERB_ENABLED] = sound.reverbEnabled
+        this[REVERB_SIZE] = sound.reverbSize
+        this[REVERB_LEVEL] = sound.reverbLevel
+        this[REVERB_LOW_CUT_HZ] = sound.reverbLowCutHz
         this[AUTO_HEADROOM_ENABLED] = sound.autoHeadroomEnabled
     }
 }

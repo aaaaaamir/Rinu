@@ -54,6 +54,9 @@ private data class EqualizerDraft(
     val outputGainMb: Int? = null,
     val bassBoostStrength: Int? = null,
     val virtualizerStrength: Int? = null,
+    val reverbSize: Int? = null,
+    val reverbLevel: Int? = null,
+    val reverbLowCutHz: Int? = null,
 )
 
 /** The equalizer screen's state and actions - ArchiveTune's `EqualizerViewModel`, over [EqualizerSettings]. */
@@ -166,6 +169,38 @@ class EqualizerViewModel @Inject constructor(
         }
     }
 
+    fun setReverbEnabled(enabled: Boolean) = launch { settings.setReverbEnabled(enabled) }
+
+    fun moveReverbSize(size: Int) = draft.update { it.copy(reverbSize = size) }
+
+    fun releaseReverbSize() {
+        val size = draft.value.reverbSize ?: return
+        launch {
+            settings.setReverbSize(size)
+            draft.update { it.copy(reverbSize = null) }
+        }
+    }
+
+    fun moveReverbLevel(level: Int) = draft.update { it.copy(reverbLevel = level) }
+
+    fun releaseReverbLevel() {
+        val level = draft.value.reverbLevel ?: return
+        launch {
+            settings.setReverbLevel(level)
+            draft.update { it.copy(reverbLevel = null) }
+        }
+    }
+
+    fun moveReverbLowCut(hz: Int) = draft.update { it.copy(reverbLowCutHz = hz) }
+
+    fun releaseReverbLowCut() {
+        val hz = draft.value.reverbLowCutHz ?: return
+        launch {
+            settings.setReverbLowCut(hz)
+            draft.update { it.copy(reverbLowCutHz = null) }
+        }
+    }
+
     fun setAutoHeadroomEnabled(enabled: Boolean) = launch { settings.setAutoHeadroomEnabled(enabled) }
 
     /** Keeps the sound as it is now - held sliders included - under [name]. */
@@ -211,6 +246,9 @@ class EqualizerViewModel @Inject constructor(
                     outputGainMb = draft.outputGainMb ?: choices.sound.outputGainMb,
                     bassBoostStrength = draft.bassBoostStrength ?: choices.sound.bassBoostStrength,
                     virtualizerStrength = draft.virtualizerStrength ?: choices.sound.virtualizerStrength,
+                    reverbSize = draft.reverbSize ?: choices.sound.reverbSize,
+                    reverbLevel = draft.reverbLevel ?: choices.sound.reverbLevel,
+                    reverbLowCutHz = draft.reverbLowCutHz ?: choices.sound.reverbLowCutHz,
                 ),
             ),
             capabilities = capabilities,
